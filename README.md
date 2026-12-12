@@ -18,12 +18,20 @@ Based on [chrisinho8/dach-data-job-market](https://github.com/chrisinho8/dach-da
 `src/pipeline.py` classifies the titles, merges duplicates, keeps Berlin and
 remote postings and writes `docs/data/*.json`. Descriptions are analysed for
 skills and not stored. `.github/workflows/daily.yml` runs this every morning and
-deploys `docs/` to GitHub Pages.
+deploys `docs/` to a Cloudflare Worker.
+
+## Privacy
+
+Keep this repository private. Never commit a CV or profile export.
+
+The site is protected by Cloudflare Access, configured in the Cloudflare
+dashboard (Workers & Pages > berlin-data-jobs > Access, **All traffic**, one
+allowed email). The workflow needs the secrets `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID`, and skips the deploy without them.
 
 ## Run it
 
-In the repository settings, set Pages to **GitHub Actions**, then run the
-**daily update** workflow. Locally (PowerShell):
+Run the **daily update** workflow from the Actions tab. Locally (PowerShell):
 
 ```powershell
 pip install -r requirements.txt

@@ -6,12 +6,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["docs/**"]     # redeploy after a site change, without fetching
+    paths: ["docs/**", "wrangler.jsonc"]     # redeploy after a site change, without fetching
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: daily-update
@@ -20,9 +18,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      CAN_DEPLOY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -45,11 +42,12 @@ jobs:
           git diff --cached --quiet || git commit -m "data refresh $(date -u +%F)"
           git push
 
-      - uses: actions/upload-pages-artifact@v3
-        if: hashFiles('docs/data/meta.json') != ''
+      # The site sits behind Cloudflare Access, which is set on the Worker
+      # in the Cloudflare dashboard, not here.
+      - name: Deploy to Cloudflare
+        if: env.CAN_DEPLOY == 'true' && hashFiles('docs/data/meta.json') != ''
+        uses: cloudflare/wrangler-action@v4
         with:
-          path: docs
-
-      - id: deploy
-        if: hashFiles('docs/data/meta.json') != ''
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

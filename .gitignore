@@ -18,3 +18,9 @@ data/raw/
 # os
 .DS_Store
 .claude/
+
+# personal documents never belong in the repo
+*.pdf
+*.docx
+job-profile/
+.wrangler/
