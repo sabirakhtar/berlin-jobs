@@ -122,8 +122,6 @@ AI_FAMILIES = ["ai engineer", "genai / llm", "ml engineer", "mlops",
                "ai consultant", "ai research"]
 KEEP = DATA_FAMILIES + AI_FAMILIES
 
-CITY_STATES = {"berlin", "hamburg", "bremen"}
-
 # Stated in the title or the visible part of the description. "Hybrid"
 # and a bare "Homeoffice" perk deliberately do not count.
 REMOTE = re.compile(
@@ -172,24 +170,46 @@ def says_remote(title, description):
     return bool(REMOTE.search(fold(f"{title} . {description}")))
 
 
-def city_of(area):
-    """Adzuna `location.area`: [country, state, district, town, ...]."""
-    area = area or []
-    state = fold(area[1]) if len(area) > 1 else ""
-    if state in CITY_STATES:
-        city = state
-    elif len(area) > 2:
-        city = fold(area[2])
-    else:
-        city = state or "unknown"
+# "up to 50% remote" or "hybrid/remote" is not a remote job
+PARTLY = re.compile(
+    r"hybrid|teilweise|\b[1-9]\d?\s?%\s*([a-z]+\s){0,2}(remote|home)")
+
+
+def partly_remote(title):
+    return bool(PARTLY.search(fold(title)))
+
+
+GERMAN_CITIES = {
+    "berlin", "hamburg", "muenchen", "koeln", "frankfurt", "stuttgart",
+    "duesseldorf", "leipzig", "dortmund", "essen", "bremen", "dresden",
+    "hannover", "nuernberg", "duisburg", "bochum", "wuppertal",
+    "bielefeld", "bonn", "muenster", "karlsruhe", "mannheim", "augsburg",
+    "wiesbaden", "mainz", "braunschweig", "kiel", "aachen", "halle",
+    "magdeburg", "freiburg", "krefeld", "luebeck", "erfurt", "rostock",
+    "kassel", "potsdam", "saarbruecken", "heidelberg", "darmstadt",
+    "regensburg", "ingolstadt", "ulm", "jena", "osnabrueck", "walldorf",
+    "heilbronn", "wolfsburg", "paderborn", "koblenz", "wuerzburg",
+    "erlangen", "ludwigsburg", "leverkusen", "neuss", "oldenburg",
+}
+
+ENGLISH_NAMES = {"munich": "muenchen", "cologne": "koeln",
+                 "nuremberg": "nuernberg", "hanover": "hannover"}
+
+
+def tidy_city(name):
+    city = fold(name)
     city = re.sub(r"\s*\(.*?\)\s*$", "", city)
-    city = re.sub(r"[-\s](umgebung|umland|land|stadt)$", "", city)
-    city = re.sub(r"^(region|regionalverband)\s+", "", city)
-    city = re.sub(r"(\s+im\s+breisgau| am main)$", "", city)
-    return city.strip() or "unknown"
+    city = re.sub(r",.*$", "", city)
+    city = re.sub(r"(\s+im\s+breisgau|\s+am main|\s+an der .*)$", "", city)
+    city = city.strip()
+    return ENGLISH_NAMES.get(city, city) or "unknown"
 
 
 def language(description):
-    german = (r"\b(und|der|die|das|mit|für|Kenntnisse|Erfahrung|"
-              r"Wir suchen|Deine|Ihre)\b")
-    return "de" if re.search(german, description or "") else "en"
+    """German or English, by which common words appear more often."""
+    text = (description or "").lower()
+    german = len(re.findall(
+        r"\b(und|der|die|das|mit|für|wir|du|sie|ist|bei|deine|ihre)\b", text))
+    english = len(re.findall(
+        r"\b(and|the|with|for|you|your|our|we|is|are|of)\b", text))
+    return "de" if german > english else "en"

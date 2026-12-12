@@ -1,0 +1,98 @@
+[
+ {
+  "role_family": "ai engineer",
+  "skill": "llm",
+  "skill_category": "ml",
+  "n_postings": 16,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 72.7
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "python",
+  "skill_category": "language",
+  "n_postings": 16,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 72.7
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "javascript",
+  "skill_category": "language",
+  "n_postings": 10,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 45.5
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "cicd",
+  "skill_category": "devops",
+  "n_postings": 6,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 27.3
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "git",
+  "skill_category": "devops",
+  "n_postings": 6,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 27.3
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "azure",
+  "skill_category": "cloud",
+  "n_postings": 5,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 22.7
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "aws",
+  "skill_category": "cloud",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 18.2
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "docker",
+  "skill_category": "devops",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 18.2
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "postgres",
+  "skill_category": "database",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 18.2
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "gcp",
+  "skill_category": "cloud",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 13.6
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "java",
+  "skill_category": "language",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 13.6
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "kubernetes",
+  "skill_category": "devops",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "pct_of_family": 13.6
+ }
+]

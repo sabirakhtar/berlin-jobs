@@ -1771,8 +1771,8 @@ function pRender() {
       <td><a href="${r.url}" target="_blank"
              rel="noopener nofollow">${esc(r.title)}</a>${r.remote
         ? ` <span class="flag" title="${r.remote === "stated"
-            ? "Title or ad preview says remote"
-            : "Remote is mentioned somewhere in the full ad"}">remote${
+            ? "The advert is marked remote"
+            : "Home office is allowed and the text mentions remote"}">remote${
             r.remote === "stated" ? "" : "?"}</span>` : ""}${tags}</td>
       <td>${esc(r.company)}${r.is_agency
             ? ' <span class="flag">agency</span>' : ""}</td>
@@ -2325,9 +2325,6 @@ get("history").then(h => {
        m.quarantine_rate != null
          ? (100 * m.quarantine_rate).toFixed(1) + "%"
          : (m.quarantined != null ? m.quarantined : "-")],
-      ["Descriptions truncated",
-       m.desc_truncated_pct != null
-         ? m.desc_truncated_pct + "%" : "-"],
       /* Not per-run. One-off manual spot check on a hand-labelled
          sample; the pipeline does not recompute these. Hardcoded on
          purpose so they are never mistaken for a live metric. */
@@ -2947,7 +2944,7 @@ get("history").then(h => {
 /* ===================================================== */
 /* ===== New postings per day (below the trend) ======== */
 /* Reads new_postings_daily.json from the gold registry, */
-/* keyed on created_date: the day Adzuna lists the       */
+/* keyed on created_date: the day a board lists the       */
 /* advert. The registry started on 27 Aug 2026, so the   */
 /* chart starts there; before it, only adverts still     */
 /* online on that first run could be counted, which     */
@@ -3181,7 +3178,7 @@ get("history").then(h => {
                           callback: (v, i) =>
                             isMonday(days[i]) ? fmtDay(days[i]) : "" },
                  title: { display: true,
-                          text: "day Adzuna lists the advert · ticks mark Mondays" } },
+                          text: "day the advert was first published · ticks mark Mondays" } },
             y: { beginAtZero: true, grid: { color: LINE },
                  ticks: { precision: 0 },
                  title: { display: true, text: "new postings" } }
@@ -3496,8 +3493,7 @@ function initRoleProfiles() {
       };
     }), { lw: 130,
           empty: "Too few skill mentions to rank for this role: the " +
-                 "matcher only sees the title and the first 500 " +
-                 "characters of each description." });
+                 "matcher counts only the tools in its dictionary." });
   }
 
   sec.hidden = false;

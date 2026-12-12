@@ -1,0 +1,412 @@
+[
+ {
+  "role_family": "ai engineer",
+  "skill": "llm",
+  "skill_category": "ml",
+  "n_postings": 16,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 72.7,
+  "avg_age_days": 36.4
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "python",
+  "skill_category": "language",
+  "n_postings": 16,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 72.7,
+  "avg_age_days": 38.8
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "javascript",
+  "skill_category": "language",
+  "n_postings": 10,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 45.5,
+  "avg_age_days": 14.3
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "cicd",
+  "skill_category": "devops",
+  "n_postings": 6,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 27.3,
+  "avg_age_days": 24.2
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "git",
+  "skill_category": "devops",
+  "n_postings": 6,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 27.3,
+  "avg_age_days": 18.8
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "azure",
+  "skill_category": "cloud",
+  "n_postings": 5,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 22.7,
+  "avg_age_days": 15.8
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "aws",
+  "skill_category": "cloud",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 18.2,
+  "avg_age_days": 24.2
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "docker",
+  "skill_category": "devops",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 18.2,
+  "avg_age_days": 28.2
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "postgres",
+  "skill_category": "database",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 18.2,
+  "avg_age_days": 26
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "gcp",
+  "skill_category": "cloud",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 13.6,
+  "avg_age_days": 24
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "java",
+  "skill_category": "language",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 13.6,
+  "avg_age_days": 24.7
+ },
+ {
+  "role_family": "ai engineer",
+  "skill": "kubernetes",
+  "skill_category": "devops",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 22,
+  "pct_role_postings": 13.6,
+  "avg_age_days": 36.3
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "sql",
+  "skill_category": "language",
+  "n_postings": 32,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 65.3,
+  "avg_age_days": 58.1
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "python",
+  "skill_category": "language",
+  "n_postings": 30,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 61.2,
+  "avg_age_days": 56.1
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "etl",
+  "skill_category": "practice",
+  "n_postings": 22,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 44.9,
+  "avg_age_days": 59.7
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "azure",
+  "skill_category": "cloud",
+  "n_postings": 20,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 40.8,
+  "avg_age_days": 55
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "aws",
+  "skill_category": "cloud",
+  "n_postings": 16,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 32.7,
+  "avg_age_days": 50.8
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "cicd",
+  "skill_category": "devops",
+  "n_postings": 16,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 32.7,
+  "avg_age_days": 38.9
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "databricks",
+  "skill_category": "platform",
+  "n_postings": 13,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 26.5,
+  "avg_age_days": 52
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "git",
+  "skill_category": "devops",
+  "n_postings": 13,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 26.5,
+  "avg_age_days": 43.8
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "datawarehouse",
+  "skill_category": "practice",
+  "n_postings": 11,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 22.4,
+  "avg_age_days": 68.1
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "spark",
+  "skill_category": "processing",
+  "n_postings": 11,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 22.4,
+  "avg_age_days": 35.6
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "kafka",
+  "skill_category": "streaming",
+  "n_postings": 10,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 20.4,
+  "avg_age_days": 68.3
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "snowflake",
+  "skill_category": "warehouse",
+  "n_postings": 10,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 20.4,
+  "avg_age_days": 66.3
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "airflow",
+  "skill_category": "orchestr",
+  "n_postings": 9,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 18.4,
+  "avg_age_days": 77.4
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "docker",
+  "skill_category": "devops",
+  "n_postings": 9,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 18.4,
+  "avg_age_days": 44.8
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "gcp",
+  "skill_category": "cloud",
+  "n_postings": 9,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 18.4,
+  "avg_age_days": 56.9
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "dbt",
+  "skill_category": "transform",
+  "n_postings": 8,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 16.3,
+  "avg_age_days": 31.6
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "java",
+  "skill_category": "language",
+  "n_postings": 8,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 16.3,
+  "avg_age_days": 52.9
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "kubernetes",
+  "skill_category": "devops",
+  "n_postings": 8,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 16.3,
+  "avg_age_days": 43.5
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "llm",
+  "skill_category": "ml",
+  "n_postings": 8,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 16.3,
+  "avg_age_days": 78
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "sap",
+  "skill_category": "enterprise",
+  "n_postings": 6,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 12.2,
+  "avg_age_days": 37.8
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "scala",
+  "skill_category": "language",
+  "n_postings": 6,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 12.2,
+  "avg_age_days": 53
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "mssql",
+  "skill_category": "database",
+  "n_postings": 5,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 10.2,
+  "avg_age_days": 89.4
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "powerbi",
+  "skill_category": "bi",
+  "n_postings": 5,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 10.2,
+  "avg_age_days": 47.2
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "bigquery",
+  "skill_category": "warehouse",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 8.2,
+  "avg_age_days": 46.5
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "javascript",
+  "skill_category": "language",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 8.2,
+  "avg_age_days": 30.2
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "oracle",
+  "skill_category": "database",
+  "n_postings": 4,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 8.2,
+  "avg_age_days": 147.5
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "mysql",
+  "skill_category": "database",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 6.1,
+  "avg_age_days": 133.7
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "postgres",
+  "skill_category": "database",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 6.1,
+  "avg_age_days": 141
+ },
+ {
+  "role_family": "data engineer",
+  "skill": "terraform",
+  "skill_category": "devops",
+  "n_postings": 3,
+  "snapshot_date": "2026-12-12",
+  "role_postings": 49,
+  "pct_role_postings": 6.1,
+  "avg_age_days": 17.3
+ }
+]

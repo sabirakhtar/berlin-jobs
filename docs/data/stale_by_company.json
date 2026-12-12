@@ -1,0 +1,34 @@
+[
+ {
+  "company": "EY Consulting GmbH",
+  "is_agency": true,
+  "n_postings": 11,
+  "avg_age_days": 243.2,
+  "oldest_days": 355,
+  "pct_over_60d": 100.0
+ },
+ {
+  "company": "Deloitte GmbH",
+  "is_agency": false,
+  "n_postings": 12,
+  "avg_age_days": 87.7,
+  "oldest_days": 186,
+  "pct_over_60d": 58.3
+ },
+ {
+  "company": "BWI GmbH",
+  "is_agency": false,
+  "n_postings": 11,
+  "avg_age_days": 45.1,
+  "oldest_days": 130,
+  "pct_over_60d": 27.3
+ },
+ {
+  "company": "PricewaterhouseCoopers GmbH WPG",
+  "is_agency": false,
+  "n_postings": 6,
+  "avg_age_days": 12.5,
+  "oldest_days": 24,
+  "pct_over_60d": 0.0
+ }
+]

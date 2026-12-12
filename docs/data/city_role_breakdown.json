@@ -1,0 +1,560 @@
+[
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "data engineer",
+  "n_postings": 36,
+  "avg_age_days": 49.6,
+  "pct_english": 25.0,
+  "pct_agency": 19.4
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "data consultant",
+  "n_postings": 14,
+  "avg_age_days": 96.6,
+  "pct_english": 14.3,
+  "pct_agency": 28.6
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "ai engineer",
+  "n_postings": 13,
+  "avg_age_days": 30.5,
+  "pct_english": 30.8,
+  "pct_agency": 7.7
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "ai consultant",
+  "n_postings": 13,
+  "avg_age_days": 85.8,
+  "pct_english": 0.0,
+  "pct_agency": 7.7
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "genai / llm",
+  "n_postings": 12,
+  "avg_age_days": 44.2,
+  "pct_english": 25.0,
+  "pct_agency": 16.7
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "data scientist",
+  "n_postings": 12,
+  "avg_age_days": 37.5,
+  "pct_english": 33.3,
+  "pct_agency": 8.3
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "data analyst",
+  "n_postings": 11,
+  "avg_age_days": 20.8,
+  "pct_english": 9.1,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "data governance",
+  "n_postings": 8,
+  "avg_age_days": 90.9,
+  "pct_english": 12.5,
+  "pct_agency": 25.0
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "bi developer",
+  "n_postings": 7,
+  "avg_age_days": 62.4,
+  "pct_english": 0.0,
+  "pct_agency": 42.9
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "data architect",
+  "n_postings": 7,
+  "avg_age_days": 90.3,
+  "pct_english": 0.0,
+  "pct_agency": 42.9
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "ai research",
+  "n_postings": 7,
+  "avg_age_days": 13.4,
+  "pct_english": 100.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "dwh / etl",
+  "n_postings": 7,
+  "avg_age_days": 49.9,
+  "pct_english": 0.0,
+  "pct_agency": 14.3
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "ml engineer",
+  "n_postings": 6,
+  "avg_age_days": 10.2,
+  "pct_english": 66.7,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "mlops",
+  "n_postings": 6,
+  "avg_age_days": 28.5,
+  "pct_english": 16.7,
+  "pct_agency": 16.7
+ },
+ {
+  "country": "be",
+  "city": "berlin",
+  "role_family": "analytics engineer",
+  "n_postings": 3,
+  "avg_age_days": 18.7,
+  "pct_english": 100.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "frankfurt",
+  "role_family": "data engineer",
+  "n_postings": 2,
+  "avg_age_days": 14.5,
+  "pct_english": 50.0,
+  "pct_agency": 50.0
+ },
+ {
+  "country": "rm",
+  "city": "unknown",
+  "role_family": "genai / llm",
+  "n_postings": 2,
+  "avg_age_days": 54.5,
+  "pct_english": 0.0,
+  "pct_agency": 50.0
+ },
+ {
+  "country": "rm",
+  "city": "koeln",
+  "role_family": "ai engineer",
+  "n_postings": 2,
+  "avg_age_days": 18,
+  "pct_english": 50.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "muenster",
+  "role_family": "data engineer",
+  "n_postings": 2,
+  "avg_age_days": 33,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "muenster",
+  "role_family": "data consultant",
+  "n_postings": 2,
+  "avg_age_days": 46,
+  "pct_english": 0.0,
+  "pct_agency": 50.0
+ },
+ {
+  "country": "rm",
+  "city": "roggentin bei rostock",
+  "role_family": "ai engineer",
+  "n_postings": 2,
+  "avg_age_days": 59.5,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "starnberg",
+  "role_family": "data engineer",
+  "n_postings": 2,
+  "avg_age_days": 177,
+  "pct_english": 0.0,
+  "pct_agency": 50.0
+ },
+ {
+  "country": "rm",
+  "city": "hagen",
+  "role_family": "ml engineer",
+  "n_postings": 1,
+  "avg_age_days": 1,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "seligenstadt",
+  "role_family": "ai engineer",
+  "n_postings": 1,
+  "avg_age_days": 4,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "stuttgart",
+  "role_family": "dwh / etl",
+  "n_postings": 1,
+  "avg_age_days": 4,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "unknown",
+  "role_family": "data architect",
+  "n_postings": 1,
+  "avg_age_days": 5,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "grasbrunn",
+  "role_family": "ai consultant",
+  "n_postings": 1,
+  "avg_age_days": 5,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "aachen",
+  "role_family": "data governance",
+  "n_postings": 1,
+  "avg_age_days": 10,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "ravensburg",
+  "role_family": "data engineer",
+  "n_postings": 1,
+  "avg_age_days": 10,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "hamburg",
+  "role_family": "bi developer",
+  "n_postings": 1,
+  "avg_age_days": 11,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "dortmund",
+  "role_family": "data analyst",
+  "n_postings": 1,
+  "avg_age_days": 11,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "nuernberg",
+  "role_family": "data scientist",
+  "n_postings": 1,
+  "avg_age_days": 15,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "frankfurt",
+  "role_family": "data consultant",
+  "n_postings": 1,
+  "avg_age_days": 15,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "luebbecke",
+  "role_family": "data analyst",
+  "n_postings": 1,
+  "avg_age_days": 15,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "dortmund",
+  "role_family": "data consultant",
+  "n_postings": 1,
+  "avg_age_days": 17,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "dortmund",
+  "role_family": "data scientist",
+  "n_postings": 1,
+  "avg_age_days": 17,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "hamburg",
+  "role_family": "data scientist",
+  "n_postings": 1,
+  "avg_age_days": 19,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "wuppertal",
+  "role_family": "ai engineer",
+  "n_postings": 1,
+  "avg_age_days": 20,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "neuss",
+  "role_family": "data governance",
+  "n_postings": 1,
+  "avg_age_days": 23,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "bad homburg vor der hoehe",
+  "role_family": "genai / llm",
+  "n_postings": 1,
+  "avg_age_days": 24,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "koeln",
+  "role_family": "data engineer",
+  "n_postings": 1,
+  "avg_age_days": 25,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "ratingen",
+  "role_family": "data engineer",
+  "n_postings": 1,
+  "avg_age_days": 25,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "frankfurt",
+  "role_family": "ai engineer",
+  "n_postings": 1,
+  "avg_age_days": 25,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "essen",
+  "role_family": "data engineer",
+  "n_postings": 1,
+  "avg_age_days": 30,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "neuss",
+  "role_family": "data analyst",
+  "n_postings": 1,
+  "avg_age_days": 31,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "roedental",
+  "role_family": "data engineer",
+  "n_postings": 1,
+  "avg_age_days": 32,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "essen",
+  "role_family": "data scientist",
+  "n_postings": 1,
+  "avg_age_days": 33,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "muenster",
+  "role_family": "ai consultant",
+  "n_postings": 1,
+  "avg_age_days": 39,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "stuttgart",
+  "role_family": "ai engineer",
+  "n_postings": 1,
+  "avg_age_days": 43,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "uelzen",
+  "role_family": "analytics engineer",
+  "n_postings": 1,
+  "avg_age_days": 51,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "fellbach",
+  "role_family": "data consultant",
+  "n_postings": 1,
+  "avg_age_days": 57,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "mainz am rhein",
+  "role_family": "mlops",
+  "n_postings": 1,
+  "avg_age_days": 65,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "denkendorf",
+  "role_family": "ai engineer",
+  "n_postings": 1,
+  "avg_age_days": 96,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "stuttgart",
+  "role_family": "data governance",
+  "n_postings": 1,
+  "avg_age_days": 129,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "chiemsee",
+  "role_family": "bi developer",
+  "n_postings": 1,
+  "avg_age_days": 129,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "karlsdorf-neuthard",
+  "role_family": "analytics engineer",
+  "n_postings": 1,
+  "avg_age_days": 141,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
+ },
+ {
+  "country": "rm",
+  "city": "nuernberg",
+  "role_family": "ai consultant",
+  "n_postings": 1,
+  "avg_age_days": 151,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "gescher",
+  "role_family": "data architect",
+  "n_postings": 1,
+  "avg_age_days": 152,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "gescher",
+  "role_family": "ml engineer",
+  "n_postings": 1,
+  "avg_age_days": 152,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "gescher",
+  "role_family": "data engineer",
+  "n_postings": 1,
+  "avg_age_days": 152,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "graben-neudorf",
+  "role_family": "mlops",
+  "n_postings": 1,
+  "avg_age_days": 208,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "unknown",
+  "role_family": "data engineer",
+  "n_postings": 1,
+  "avg_age_days": 229,
+  "pct_english": 0.0,
+  "pct_agency": 0.0
+ }
+]

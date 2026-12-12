@@ -32,9 +32,6 @@ jobs:
 
       - name: Fetch postings and rebuild the data
         if: github.event_name != 'push'
-        env:
-          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
-          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
         run: |
           pip install -r requirements.txt
           python src/pipeline.py

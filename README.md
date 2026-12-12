@@ -8,28 +8,29 @@ Based on [chrisinho8/dach-data-job-market](https://github.com/chrisinho8/dach-da
 
 ## How it works
 
-`src/pipeline.py` searches the Adzuna API for 11 job titles, twice: once around
-Berlin and once nationwide for remote keywords. It classifies the titles, drops
-duplicates and out-of-scope roles, extracts skills and writes `docs/data/*.json`.
-`.github/workflows/daily.yml` runs it every morning and deploys `docs/` to
-GitHub Pages.
+`src/sources.py` reads two sources that need no account or key:
 
-## Set up
+- **Bundesagentur fuer Arbeit Jobsuche**, through the
+  [unofficial API](https://github.com/bundesAPI/jobsuche-api): every match in
+  Berlin, and nationwide adverts that allow home office.
+- **[Arbeitnow](https://www.arbeitnow.com)** job board API, as a supplement.
 
-1. Get a free `app_id` and `app_key` at <https://developer.adzuna.com>.
-2. In the repository settings, add the Actions secrets `ADZUNA_APP_ID` and
-   `ADZUNA_APP_KEY`.
-3. Under Settings > Pages, set the source to **GitHub Actions**.
-4. Run the **daily update** workflow once from the Actions tab.
+`src/pipeline.py` classifies the titles, merges duplicates, keeps Berlin and
+remote postings and writes `docs/data/*.json`. Descriptions are analysed for
+skills and not stored. `.github/workflows/daily.yml` runs this every morning and
+deploys `docs/` to GitHub Pages.
 
-## Run locally (PowerShell)
+## Run it
+
+In the repository settings, set Pages to **GitHub Actions**, then run the
+**daily update** workflow. Locally (PowerShell):
 
 ```powershell
 pip install -r requirements.txt
 ```
 
 ```powershell
-$env:ADZUNA_APP_ID="..."; $env:ADZUNA_APP_KEY="..."; python src/pipeline.py
+python src/pipeline.py
 ```
 
 ```powershell
@@ -38,17 +39,15 @@ python -m http.server 8000 -d docs
 
 ## Limitations
 
+- **Remote is inferred.** `remote` means the title, a 100% home-office share or
+  Arbeitnow's flag says so; `remote?` means home office is allowed and the text
+  mentions remote, which can include hybrid jobs.
 - An advert listed city by city is counted once, under Berlin if one of the
-  copies is there, otherwise under the first city seen.
-- **Remote is inferred.** Adzuna has no remote flag. `remote` means the title or
-  the preview says so; `remote?` means Adzuna matched it somewhere in the full
-  ad, which can include hybrid jobs.
-- Descriptions are cut to about 500 characters, so skill counts are mention
-  rates.
+  copies is there.
+- The Bundesagentur API is unofficial, has no published terms for this use and
+  can change or block without notice.
 - A posting was live at the last run; it may have been filled since.
-- Check the call count a run prints against your Adzuna plan's daily, weekly and
-  monthly limits.
 
 ## Licence
 
-MIT, see `LICENSE`. The job data belongs to Adzuna and its source boards.
+MIT, see `LICENSE`. The job data belongs to the Bundesagentur fuer Arbeit, Arbeitnow and the employers.

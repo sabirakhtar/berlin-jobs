@@ -541,8 +541,8 @@
       <h1>AI/data jobs in Berlin and remote across Germany</h1>
     </div>
     <p class="sub">
-      Once a day a GitHub Actions job pulls postings from the Adzuna
-      API, keeps the data and AI roles that are listed in Berlin or
+      Once a day a GitHub Actions job pulls postings from the Bundesagentur
+      f&uuml;r Arbeit and Arbeitnow, keeps the data and AI roles that are listed in Berlin or
       that mention remote work, and rebuilds this page.
     </p>
   </div>
@@ -655,7 +655,7 @@
       <div class="pskills-head">
         <h3 class="subh">Filter by skill</h3>
         <span class="pskills-hint">Pick one or more. Postings naming
-          the most of them come first (title or first paragraph).</span>
+          the most of them come first (title or description).</span>
       </div>
       <div class="pskills-chips" id="pskillchips"
            role="group" aria-label="Skills"></div>
@@ -769,7 +769,7 @@
     <h2>New job postings per day 
       <span class="np-since"></span></h2>
     <p class="note">
-      Counted by the day Adzuna lists the advert. Each colour is one
+      Counted by the day the advert was first published. Each colour is one
       week, Monday to Sunday. Lighter bars are lower bounds: on days
       without a pipeline run only adverts still online at the next run
       were counted, and the newest day is still in progress.
@@ -860,9 +860,7 @@
     <p class="note">
       Each bar is the share of postings naming that tool, so the bars do
       not add to 100%. One posting can ask for Python, SQL and Airflow.
-      <strong>These are mention rates, not requirement rates:</strong>
-      descriptions are truncated at 500 characters, so a tool only
-      counts if it appears early. Roles with three or fewer extracted
+      <strong>These are mention rates, not requirement rates.</strong> Roles with three or fewer extracted
       skills are not offered in the picker.
     </p>
 
@@ -989,12 +987,12 @@
     </div>
     <div class="foldbody" id="limbody" hidden>
     <ul>
-      <li><strong>Remote is inferred.</strong> Adzuna has no remote flag. <em>remote</em> means the title or preview says so; <em>remote?</em> means Adzuna matched the word somewhere in the full ad, which can include hybrid jobs.</li>
-      <li><strong>One aggregator is not the whole market.</strong> Jobs that Adzuna does not index are missing.</li>
-      <li><strong>The posting date is the aggregator's,</strong> which may be when it indexed the job rather than when the employer published it.</li>
+      <li><strong>Remote is inferred.</strong> <em>remote</em> means the title, a 100% home-office share or Arbeitnow's remote flag says so. <em>remote?</em> means the advert allows home office and its text mentions remote, which can include hybrid jobs.</li>
+      <li><strong>Two sources are not the whole market.</strong> Jobs on neither board are missing. The Bundesagentur interface is unofficial and can change.</li>
+      <li><strong>The posting date is the board's,</strong> which may differ from the day the employer first advertised.</li>
       <li><strong>Roles are classified from the job title</strong> with keyword rules. Titles that say only "AI" or "KI" are dropped, so AI counts are a floor.</li>
       <li><strong>Entry programmes are excluded</strong> (Ausbildung, duales Studium, Werkstudent, Praktikum, Trainee), as are finance and data-centre roles.</li>
-      <li><strong>Skills are read from a short preview</strong> of about 500 characters, so they are mention rates and not requirements.</li>
+      <li><strong>Skills are mention rates.</strong> A tool named in an advert is not necessarily required.</li>
       <li><strong>A posting is not necessarily still open.</strong> It was live at the last refresh (<span id="cav_updated">see the top of the page</span>).</li>
     </ul>
     </div>
@@ -1007,8 +1005,10 @@
          target="_blank" rel="noopener">dach-data-job-market</a>
       by Christoph Ruckensteiner (MIT)
       &middot;
-      Data from <a href="https://developer.adzuna.com"
-                   target="_blank" rel="noopener">Adzuna</a>
+      Data from <a href="https://www.arbeitsagentur.de/jobsuche/"
+         target="_blank" rel="noopener">Bundesagentur f&uuml;r Arbeit</a>
+      and <a href="https://www.arbeitnow.com"
+             target="_blank" rel="noopener">Arbeitnow</a>
       &middot;
       Map: <a href="https://www.naturalearthdata.com"
               target="_blank" rel="noopener">Natural Earth</a>,
@@ -1021,7 +1021,7 @@
 
 <div id="maptip" role="tooltip"></div>
 
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
 
 
 

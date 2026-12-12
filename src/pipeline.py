@@ -1,8 +1,8 @@
-"""Daily run: fetch from Adzuna, clean, aggregate, write docs/data/*.json.
+"""Daily run: fetch, clean, aggregate, write docs/data/*.json.
 
-    ADZUNA_APP_ID=... ADZUNA_APP_KEY=... python src/pipeline.py
+    python src/pipeline.py
 
-The dashboard's "country" field carries the scope of a posting:
+No keys needed. The dashboard's "country" field carries the scope:
     "be" - listed in Berlin
     "rm" - elsewhere in Germany and remote
 """
@@ -10,172 +10,96 @@ The dashboard's "country" field carries the scope of a posting:
 import datetime
 import hashlib
 import json
-import os
 import pathlib
-import random
 import statistics
-import sys
-import time
 from collections import Counter, defaultdict
 
-import requests
-
 import classify as c
-from matcher import categorise, extract
+import sources
+from matcher import categorise
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
 STATE = ROOT / "state" / "registry.json"
+CACHE = ROOT / "state" / "details.json"
 
-BASE = "https://api.adzuna.com/v1/api/jobs/de/search"
-
-ROLES = [
-    "data engineer", "data analyst", "data scientist",
-    "analytics engineer", "bi developer", "machine learning engineer",
-    "ai engineer", "data architect", "etl developer",
-    "mlops engineer", "data warehouse",
-]
-
-# Two narrow searches instead of one nationwide pull: it keeps the call
-# count inside the free API quota, and Adzuna matches the keywords
-# against the full advert, not just the 500 characters it returns.
-QUERIES = {
-    "berlin": {"where": "berlin", "distance": 30},
-    "remote": {"what_or": "remote ortsunabhängig"},
-}
-
-MAX_PAGES = 20
-PACE = 2.5          # seconds between calls (free tier: 25 per minute)
-RETRIES = 6
 MAX_AGE_DAYS = 365
 MIN_POSTINGS = 50   # publish nothing if a run comes back smaller
 MIN_FAMILY = 20     # smallest role family that gets a skill breakdown
 
 
-# ---------------------------------------------------------------- fetch
-
-def get_page(params, page, app_id, app_key):
-    for attempt in range(RETRIES):
-        wait = min(60, 5 * 2 ** attempt) * (0.5 + random.random())
-        try:
-            r = requests.get(
-                f"{BASE}/{page}", timeout=30,
-                params={**params, "app_id": app_id, "app_key": app_key,
-                        "results_per_page": 50,
-                        "content-type": "application/json"})
-        except requests.exceptions.RequestException as e:
-            # never print the exception itself: its URL holds the key
-            print(f"  {type(e).__name__}, retrying in {wait:.0f}s")
-            time.sleep(wait)
-            continue
-        if r.status_code in (429, 500, 502, 503, 504):
-            print(f"  HTTP {r.status_code}, retrying in {wait:.0f}s")
-            time.sleep(wait)
-            continue
-        if r.status_code == 410:            # past the last page
-            return []
-        if not r.ok:
-            raise SystemExit(f"Adzuna answered HTTP {r.status_code}")
-        time.sleep(PACE)
-        return r.json().get("results", [])
-    raise SystemExit("Adzuna kept failing, giving up")
-
-
-def fetch(app_id, app_key):
-    rows, calls = [], 0
-    for source, extra in QUERIES.items():
-        for role in ROLES:
-            found = 0
-            for page in range(1, MAX_PAGES + 1):
-                batch = get_page({"what": role, **extra}, page,
-                                 app_id, app_key)
-                calls += 1
-                found += len(batch)
-                rows += [(source, r) for r in batch]
-                if len(batch) < 50:
-                    break
-            else:
-                print(f"  note: {source}/{role} hit the {MAX_PAGES}-page cap")
-            print(f"{source:7} {role:28} {found:5}")
-    print(f"API calls this run: {calls}")
-    return rows
-
-
 # ---------------------------------------------------------------- clean
 
-def parse(source, raw, today):
-    """One API result as a posting dict, or None if it fails a rule."""
-    title = (raw.get("title") or "").strip()
-    company = ((raw.get("company") or {}).get("display_name") or "").strip()
-    desc = raw.get("description") or ""
-    url = raw.get("redirect_url") or ""
-    family = c.classify(title)
+def parse(record, today):
+    """A source record as a posting, or None if it fails a rule."""
+    title, company = record["title"], record["company"]
     try:
-        created = datetime.date.fromisoformat(str(raw.get("created"))[:10])
+        created = datetime.date.fromisoformat(record["created"])
     except ValueError:
         return None
     age = (today - created).days
-    lo, hi = raw.get("salary_min"), raw.get("salary_max")
-    if (len(title) <= 3 or len(company) <= 1 or not url
-            or family == "invalid" or age < 0
-            or created < datetime.date(2024, 1, 1)
-            or (lo is not None and not 12000 <= lo <= 400000)
-            or (lo is not None and hi is not None and hi < lo)):
+    family = c.classify(title)
+    if (len(title) <= 3 or len(company) <= 1 or not record["url"]
+            or family == "invalid" or age < 0):
         return None
-
-    city = c.city_of((raw.get("location") or {}).get("area"))
-    stated = c.says_remote(title, desc)
-    remote = stated or source == "remote"
+    city = record["city"]
     return {
         "posting_id": hashlib.sha256("|".join(
-            [title.lower(), company.lower(), desc.lower()[:200]]
+            [title.lower(), company.lower(), record["digest"]]
         ).encode()).hexdigest(),
         "title": title,
         "company": company,
         "city": city,
         "country": "be" if city == "berlin" else "rm",
-        "remote": ("stated" if stated else "mentioned") if remote else "",
+        "remote": record["remote"],
         "role_group": c.role_group(family),
         "role_family": family,
         "seniority": c.seniority(title),
-        "language": c.language(desc),
-        "is_agency": c.is_agency(company),
+        "language": record["language"],
+        "is_agency": record["agency"] or c.is_agency(company),
         "age_days": age,
         "created_date": created.isoformat(),
-        "url": url,
-        "skills": extract(f"{title} . {desc}"),
-        "has_salary": lo is not None,
-        "truncated": desc.endswith("…"),
+        "url": record["url"],
+        "source": record["source"],
+        "skills": record["skills"],
+        "has_salary": record["has_salary"],
     }
 
 
-def clean(rows, today):
-    """Returns (in-scope postings, number of rows that failed a rule)."""
-    seen, rejected = {}, set()
-    for source, raw in rows:
-        p = parse(source, raw, today)
+def clean(records, today):
+    """Returns (in-scope postings, number of records that failed a rule)."""
+    seen, rejected = {}, 0
+    rank = {"": 0, "mentioned": 1, "stated": 2}
+    for record in records:
+        p = parse(record, today)
         if p is None:
-            rejected.add(raw.get("id"))
+            rejected += 1
             continue
         old = seen.get(p["posting_id"])
         if old is None:
             seen[p["posting_id"]] = p
             continue
-        # One advert, found twice or listed city by city: count it once.
-        # A Berlin copy wins, and the stronger remote evidence is kept.
-        rank = {"": 0, "mentioned": 1, "stated": 2}
+        # One advert listed city by city: count it once. A Berlin copy
+        # wins, and the stronger remote evidence is kept.
         remote = max(old["remote"], p["remote"], key=rank.get)
         if p["city"] == "berlin" and old["city"] != "berlin":
             seen[p["posting_id"]] = old = p
         old["remote"] = remote
 
+    # the same job on both boards: keep the Bundesagentur copy
+    def job(p):
+        return p["title"].lower(), p["company"].lower()
+
+    official = {job(p) for p in seen.values()
+                if p["source"] == "arbeitsagentur"}
     keep = [p for p in seen.values()
             if p["role_family"] in c.KEEP
             and p["age_days"] <= MAX_AGE_DAYS
-            and (p["city"] == "berlin" or p["remote"])]
+            and (p["city"] == "berlin" or p["remote"])
+            and (p["source"] == "arbeitsagentur" or job(p) not in official)]
     keep.sort(key=lambda p: (p["created_date"], p["posting_id"]),
               reverse=True)
-    return keep, len(rejected)
+    return keep, rejected
 
 
 # ------------------------------------------------------------ aggregate
@@ -402,7 +326,7 @@ def publish(posts, rejected, today, data=DATA, state=STATE):
         write_json(data / f"{name}.json", rows)
 
     public = [{k: v for k, v in p.items()
-               if k not in ("has_salary", "truncated")}
+               if k != "has_salary"}
               | {"snapshot_date": stamp} for p in posts]
     write_json(data / "postings.json", public, compact=True)
 
@@ -416,7 +340,6 @@ def publish(posts, rejected, today, data=DATA, state=STATE):
         "postings_published": len(public),
         "matcher_precision": None,
         "matcher_recall": None,
-        "desc_truncated_pct": pct(posts, lambda r: r["truncated"]),
     })
     print(f"published {len(posts)} postings "
           f"(Berlin {sum(p['country'] == 'be' for p in posts)}, "
@@ -425,13 +348,12 @@ def publish(posts, rejected, today, data=DATA, state=STATE):
 
 
 def main():
-    app_id = os.environ.get("ADZUNA_APP_ID")
-    app_key = os.environ.get("ADZUNA_APP_KEY")
-    if not (app_id and app_key):
-        sys.exit("Set ADZUNA_APP_ID and ADZUNA_APP_KEY first.")
     today = datetime.date.today()
-    posts, rejected = clean(fetch(app_id, app_key), today)
+    records, cache = sources.ba_fetch(read_json(CACHE, {}))
+    records += sources.arbeitnow_fetch()
+    posts, rejected = clean(records, today)
     publish(posts, rejected, today)
+    write_json(CACHE, cache, compact=True)
 
 
 if __name__ == "__main__":
