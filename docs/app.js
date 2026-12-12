@@ -112,23 +112,13 @@ const slab = k => SKILL_LABEL[k] || String(k).replace(/_/g, " ");
 const GENAI = new Set(["ai_agents", "llm", "genai", "prompting", "rag",
   "openai_api", "ai_eval", "finetuning", "langchain", "vectordb"]);
 
-const CNAME = { de: "Germany", at: "Austria", ch: "Switzerland" };
+/* "country" in the data is the scope: be = listed in Berlin,
+   rm = remote, based elsewhere in Germany */
+const CNAME = { be: "Berlin", rm: "Remote (Germany)" };
 /* inline SVG flags: the emoji ones do not render on Windows */
-const CFLAG = {
-  de: '<svg class="fl" viewBox="0 0 15 10" aria-hidden="true">' +
-      '<rect width="15" height="10" fill="#262626"/>' +
-      '<rect y="3.4" width="15" height="6.6" fill="#CE2029"/>' +
-      '<rect y="6.7" width="15" height="3.3" fill="#F0B637"/></svg>',
-  at: '<svg class="fl" viewBox="0 0 15 10" aria-hidden="true">' +
-      '<rect width="15" height="10" fill="#CE2029"/>' +
-      '<rect y="3.4" width="15" height="3.3" fill="#FFFFFF"/></svg>',
-  ch: '<svg class="fl fl-ch" viewBox="0 0 10 10" aria-hidden="true">' +
-      '<rect width="10" height="10" rx="1.5" fill="#CE2029"/>' +
-      '<rect x="4.1" y="2" width="1.8" height="6" fill="#FFFFFF"/>' +
-      '<rect x="2" y="4.1" width="6" height="1.8" fill="#FFFFFF"/></svg>',
-};
-const CCOL  = { de: CORAL,     at: STEEL,     ch: SAGE };
-const CORDER = ["de", "at", "ch"];
+const CFLAG = {};
+const CCOL  = { be: CORAL, rm: STEEL };
+const CORDER = ["be", "rm"];
 
 Chart.defaults.font.family =
   "Inter, system-ui, -apple-system, Segoe UI, sans-serif";
@@ -449,9 +439,7 @@ const isoWeek  = s => {
 /* Why the pipeline stopped. The gaps themselves are read off the run
    history; this list only says why one happened, so every chart can
    label it. Add an entry if it ever happens again.                 */
-const OUTAGES = [
-  { from: "2026-10-11", to: "2026-10-25", why: "account issues" }
-];
+const OUTAGES = [];
 const outageIn = (a, b) =>
   OUTAGES.find(o => a <= o.to && b >= o.from) || null;
 const noRunLabel = o => `No runs ${fRange(o.from, o.to)} · due to ${o.why}`;
@@ -568,7 +556,7 @@ get("meta").then(m => {
 
   const cards = [
     [CORAL, m.live_postings.toLocaleString(), "Live postings",
-     "Germany, Austria and Switzerland"],
+     "Berlin and remote Germany"],
     [STEEL, m.employers.toLocaleString(), "Employers",
      "advertising at least one data role"],
     [CLAY, Math.round(m.avg_age_days) + " days", "Mean days open",
@@ -970,8 +958,11 @@ function lambert(lon, lat) {
   return [+(4382.009 * X + 250.268).toFixed(1),
           +(-4382.009 * Y + 306.543).toFixed(1)];
 }
-const mapXY = key => MAP_PLACES[key] ||
-  (GEO[key] ? lambert(GEO[key][0], GEO[key][1]) : null);
+const mapXY = scoped => {
+  const key = String(scoped).replace(/^(be|rm)\|/, "de|");
+  return MAP_PLACES[key] ||
+    (GEO[key] ? lambert(GEO[key][0], GEO[key][1]) : null);
+};
 
 /* Land keeps a faint wash of each country's bubble colour, so the three
    countries still read apart on the white base the report uses. */
@@ -1017,17 +1008,15 @@ const nk = s => String(s)
   MAP.land.filter(l => l.c).forEach(l =>
     el("path", { d: l.d, class: "dach", fill: LAND_FILL[l.c] }, base));
   el("path", { d: MAP.lakes, class: "lake" }, base);
-  CORDER.forEach(c => {
-    const t = el("text", { class: "clab", x: MAP.lab[c][0], y: MAP.lab[c][1],
-                           "text-anchor": "middle" }, base);
-    t.textContent = CNAME[c].toUpperCase();
-  });
+  el("text", { class: "clab", x: MAP.lab.de[0], y: MAP.lab.de[1],
+               "text-anchor": "middle" }, base)
+    .textContent = "GERMANY";
 
   /* ---- merge raw rows into one entry per country+city ---- */
   function merge(rows) {
     const acc = {};
     rows.forEach(r => {
-      const c = r.country || "de";
+      const c = r.country || "rm";
       const k = `${c}|${nk(r.city)}`;
       acc[k] = acc[k] || { key: k, country: c, city: nk(r.city),
                            n: 0, wage: 0 };
@@ -1199,10 +1188,10 @@ const nk = s => String(s)
          <u>${CFLAG[c] || ""} ${CNAME[c]}</u>
          <s>${(100 * n[c] / total).toFixed(1)}%</s>
        </div>`).join("") +
-      `<div class="c tot" data-ab="DACH"
+      `<div class="c tot" data-ab="Total"
             title="${esc(label)}: ${total.toLocaleString()} postings">
          <b>${total.toLocaleString()}</b>
-         <u>DACH total</u>
+         <u>Total</u>
          <s>${esc(label)}</s>
        </div>`;
   }
@@ -1569,7 +1558,7 @@ get("role_breakdown").then(all => {
         const bg   = thin ? CELL(1 + (v - 1) * 0.25) : CELL(v);
         const fg   = INK(v);
         const tip  = `${CNAME[c]} · ${rlab(rf)}: ${n} postings, ` +
-                     `${v.toFixed(2)}× the DACH average` +
+                     `${v.toFixed(2)}× the overall average` +
                      (thin ? " (too few postings to read into)" : "");
         ih += `<div class="cell${thin ? " thin" : ""}" title="${tip}"` +
               ` data-c="${c}" data-rf="${rf}"` +
@@ -1780,7 +1769,11 @@ function pRender() {
       : "";
     return `<tr>
       <td><a href="${r.url}" target="_blank"
-             rel="noopener nofollow">${esc(r.title)}</a>${tags}</td>
+             rel="noopener nofollow">${esc(r.title)}</a>${r.remote
+        ? ` <span class="flag" title="${r.remote === "stated"
+            ? "Title or ad preview says remote"
+            : "Remote is mentioned somewhere in the full ad"}">remote${
+            r.remote === "stated" ? "" : "?"}</span>` : ""}${tags}</td>
       <td>${esc(r.company)}${r.is_agency
             ? ' <span class="flag">agency</span>' : ""}</td>
       <td>${!r.city || r.city === "unknown"
@@ -1865,7 +1858,7 @@ get("postings").then(d => {
         "All roles", rlab);
   pFill($p("pctry"),
         uniq("country").sort(),
-        "All countries", c => (CNAME && CNAME[c]) || c.toUpperCase());
+        "Berlin + remote", c => (CNAME && CNAME[c]) || c.toUpperCase());
   pFill($p("psen"),
         ["junior", "mid", "senior"].filter(s =>
           POSTINGS.some(r => r.seniority === s)),
@@ -2013,7 +2006,7 @@ get("history").then(h => {
   /* Snapshots before 2026-08-08 were written while the AI split and
      the staleness cap were still changing, so their numbers are not
      comparable. The tracker starts on the first clean day. */
-  const MIN_DATE = "2026-08-08";
+  const MIN_DATE = "2026-12-12";
   h = h.filter(r => iso(r.snapshot_date) >= MIN_DATE);
 
   const rows = (m, dim) => h.filter(r => r.metric === m &&
@@ -2276,7 +2269,7 @@ get("history").then(h => {
       bar("n3_senctry", cs.map(c => CNAME[c] || c),
           levels.map(lv => ds(lv, cs.map(c => share(c, lv)), cols[lv])),
           true, true, true,
-          { x: "% of that country's live postings", y: "country" });
+          { x: "% of that scope's live postings", y: "scope" });
     }
   });
 
@@ -2311,14 +2304,14 @@ get("history").then(h => {
               ? +(r.n_postings / r.employers).toFixed(2) : 0),
             rows.map(r => CCOL[r.country] || CORAL))],
         false, false, false,
-        { x: "country", y: "live postings per employer" });
+        { x: "scope", y: "live postings per employer" });
 
     bar("n11_salary", rows.map(r => CNAME[r.country] || r.country),
         [ds("% stating a salary",
             rows.map(r => r.pct_with_salary ?? 0),
             rows.map(r => CCOL[r.country] || CORAL))],
         false, false, false,
-        { x: "country", y: "% of live postings stating a salary" });
+        { x: "scope", y: "% of live postings stating a salary" });
   });
 
   /* ---- this pipeline's own error rates ---- */
@@ -2339,9 +2332,9 @@ get("history").then(h => {
          sample; the pipeline does not recompute these. Hardcoded on
          purpose so they are never mistaken for a live metric. */
       ["Matcher precision (spot check)",
-       m.matcher_precision ?? "0.93"],
+       m.matcher_precision ?? "not measured"],
       ["Matcher recall (spot check)",
-       m.matcher_recall ?? "0.89"],
+       m.matcher_recall ?? "not measured"],
     ];
 
     el.innerHTML = cards.map(([k, v]) =>
@@ -2965,7 +2958,7 @@ get("history").then(h => {
 /* ===================================================== */
 
 (function () {
-  const NP_START = "2026-08-27";
+  const NP_START = "2026-12-12";
   /* every Monday-to-Sunday week gets its own colour, rotating, keyed
      on the week itself so a week keeps its colour in every timeframe */
   const WEEK_PAL = [STEEL, AMBER, SAGE, PLUM, TEAL, CLAY, INDIGO, OLIVE];
@@ -3241,7 +3234,7 @@ get("history").then(h => {
       });
     };
     simpleRow("npcountry",
-      [["all", "All"], ...cs.map(c => [c, String(c).toUpperCase()])],
+      [["all", "All"], ...cs.map(c => [c, CNAME[c]])],
       v => country = v, "all");
     simpleRow("npsen",
       [["all", "All"], ...senList.map(s => [s, cap(s)])],
@@ -3570,7 +3563,7 @@ get("history").then(h => {
   const last = days[days.length - 1];
   const recent = days.slice(-7);
   /* the same clean start as the trend chart */
-  const START = "2026-08-08";
+  const START = "2026-12-12";
 
   const earlierFor = span => span === "start"
     ? days.filter(d => d >= START).slice(0, 7)
@@ -3768,7 +3761,7 @@ get("history").then(h => {
   const cv = document.getElementById("sktrend");
   if (!sec || !pick || !cv || !Array.isArray(h)) return;
 
-  const START = "2026-08-08";        /* same clean start as the trend */
+  const START = "2026-12-12";        /* same clean start as the trend */
   const MAX_SEL = 8, TOP = 16;
   const by = {}, runSet = new Set();
   h.forEach(r => {

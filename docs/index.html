@@ -3,73 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DACH Data Job Market Tracker · Christoph Ruckensteiner</title>
+<title>Berlin &amp; Remote Germany · Data Job Tracker</title>
 <meta name="description"
-      content="Daily tracker of AI and data job postings in Germany,
-               Austria and Switzerland, built by Christoph Ruckensteiner
-               on a Databricks and Delta Lake pipeline.">
-<meta name="author" content="Christoph Ruckensteiner">
-<link rel="canonical" href="https://chrisinho8.github.io/DACH-data-job-market/">
-<meta property="og:title"
-      content="DACH Data Job Market Tracker by Christoph Ruckensteiner">
-<meta property="og:description"
-      content="AI and data job postings in Germany, Austria and
-               Switzerland, tracked daily.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://chrisinho8.github.io/DACH-data-job-market/assets/og.png">
-<meta property="og:url" content="https://chrisinho8.github.io/DACH-data-job-market/">
-<meta name="twitter:card" content="summary_large_image">
-<!-- Tells search engines who built this and links the real name to
-     the LinkedIn and GitHub profiles (schema.org structured data). -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://chrisinho8.github.io/DACH-data-job-market/#christoph",
-      "name": "Christoph Ruckensteiner",
-      "alternateName": ["Chris Ruckensteiner", "Chrisinho8"],
-      "url": "https://www.linkedin.com/in/cruckensteiner112",
-      "sameAs": [
-        "https://www.linkedin.com/in/cruckensteiner112",
-        "https://github.com/Chrisinho8"
-      ],
-      "knowsAbout": ["Data engineering", "Databricks", "Delta Lake",
-                     "PySpark", "SQL", "Python"]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://chrisinho8.github.io/DACH-data-job-market/#website",
-      "url": "https://chrisinho8.github.io/DACH-data-job-market/",
-      "name": "DACH Data Job Market Tracker",
-      "inLanguage": "en",
-      "author": { "@id": "https://chrisinho8.github.io/DACH-data-job-market/#christoph" },
-      "creator": { "@id": "https://chrisinho8.github.io/DACH-data-job-market/#christoph" }
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://chrisinho8.github.io/DACH-data-job-market/#dataset",
-      "name": "DACH AI and Data Job Market Tracker",
-      "description": "Daily snapshots of AI and data job postings in Germany, Austria and Switzerland from the Adzuna API, classified into 15 roles and aggregated through a Databricks and Delta Lake pipeline by Christoph Ruckensteiner.",
-      "url": "https://chrisinho8.github.io/DACH-data-job-market/",
-      "creator": { "@id": "https://chrisinho8.github.io/DACH-data-job-market/#christoph" },
-      "isAccessibleForFree": true,
-      "spatialCoverage": ["Germany", "Austria", "Switzerland"],
-      "temporalCoverage": "2026-07-29/..",
-      "keywords": ["data engineer jobs", "AI jobs", "job market",
-                   "Germany", "Austria", "Switzerland", "DACH",
-                   "Databricks", "Delta Lake"],
-      "codeRepository": "https://github.com/Chrisinho8/DACH-data-job-market",
-      "distribution": [{
-        "@type": "DataDownload",
-        "encodingFormat": "application/json",
-        "contentUrl": "https://chrisinho8.github.io/DACH-data-job-market/data/postings.json"
-      }]
-    }
-  ]
-}
-</script>
+      content="Daily tracker of AI and data job postings in Berlin and remote roles in Germany.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="stylesheet" href="style.css?v=38">
 <style>
@@ -587,7 +523,7 @@
 
 <nav class="topnav">
   <div class="wrap navwrap">
-    <a class="brand" href="#overview">DACH AI/Data job market</a>
+    <a class="brand" href="#overview">Berlin + Remote data jobs</a>
     <div class="navlinks">
       <a href="#geo">Map</a>
       <a href="#postings-section">Postings</a>
@@ -602,48 +538,12 @@
 <header>
   <div class="wrap">
     <div class="titlerow">
-      <h1>What's up with the
-          AI/data job market in the DACH region?</h1>
-      <img class="hdmark" src="assets/dach.svg"
-           alt="Map of Germany, Austria and Switzerland"
-           width="150" height="182" loading="eager"
-           onerror="this.remove()">
+      <h1>AI/data jobs in Berlin and remote across Germany</h1>
     </div>
     <p class="sub">
-      Every day at 08:00 UTC+2, data from job-postings across all three DACH
-      countries gets pulled from an API (Adzuna), loaded into a Delta Lake
-      pipeline in Databricks, and aggregated for various insights.
-    </p>
-    <p class="byline">
-      Built by <a href="https://www.linkedin.com/in/cruckensteiner112"
-                  target="_blank" rel="noopener">Christoph
-      Ruckensteiner<svg class="li" viewBox="0 0 24 24" width="16"
-        height="16" aria-hidden="true" focusable="false"><rect width="24"
-        height="24" rx="5" fill="#0077B5"/><path fill="#fff"
-        d="M7.1 9.2H4.4V19h2.7V9.2zM5.75 8.05a1.57 1.57 0 1 0 0-3.13
-        1.57 1.57 0 0 0 0 3.13zM19.6 19h-2.7v-4.78c0-1.14-.02-2.6-1.59-2.6
-        -1.59 0-1.83 1.24-1.83 2.52V19h-2.7V9.2h2.59v1.34h.04c.36-.68
-        1.24-1.4 2.55-1.4 2.73 0 3.24 1.8 3.24 4.13V19z"/></svg
-        ><span class="sr-only"> (LinkedIn)</span></a><a class="gh" href="https://github.com/Chrisinho8"
-         target="_blank" rel="noopener" title="GitHub"><svg class="li"
-        viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
-        focusable="false"><rect width="24" height="24" rx="5"
-        fill="#24292F"/><path fill="#fff" transform="translate(4 4)"
-        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82
-        -1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-        2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31
-        -1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32
-        -.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92
-        .08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73
-        .54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0
-        16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr-only">GitHub</span></a><a class="gh" href="#" data-mail="christoph.rucki|gmail.com"
-         title="Email"><svg class="li" viewBox="0 0 24 24" width="16"
-        height="16" aria-hidden="true" focusable="false"><rect width="24"
-        height="24" rx="5" fill="#EA4335"/><path fill="none" stroke="#fff"
-        stroke-width="1.8" stroke-linejoin="round"
-        d="M5.5 7.5h13v9h-13zM5.9 7.9 12 12.6l6.1-4.7"/></svg><span
-        class="sr-only">Email</span></a>
+      Once a day a GitHub Actions job pulls postings from the Adzuna
+      API, keeps the data and AI roles that are listed in Berlin or
+      that mention remote work, and rebuilds this page.
     </p>
   </div>
 </header>
@@ -668,7 +568,7 @@
             Last updated
           </span>
           <b id="kpi-when">-</b>
-          <span class="sub2">refreshed every day at 08:00 UTC+2</span>
+          <span class="sub2">refreshed once a day</span>
         </div>
       </div>
       <div id="kpi" class="ovw-row"></div>
@@ -677,13 +577,13 @@
 
       
   <section>
-    <h2>Main overview for Germany, Austria and Switzerland</h2>
+    <h2>Berlin compared with remote Germany</h2>
     <p class="note">
     </p>
     <div id="ctrycards" class="ctry"></div>
   </section>
   <section id="geo">
-    <h2>Where are the jobs located?</h2>
+    <h2>Where are the employers located?</h2>
     <p class="note">
     </p>
     <div class="mapctl">
@@ -708,13 +608,12 @@
       <div>
         <div class="map-plot">
           <svg id="map" viewBox="0 0 600 727" role="img"
-               aria-label="Map of live postings by place in Germany, Austria and Switzerland"
+               aria-label="Map of live postings by place in Germany"
                xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
         <div class="legend" id="leg-bubbles">
-          <span><i class="sw" style="background:#E56743"></i>Germany</span>
-          <span><i class="sw" style="background:#5C87A8"></i>Austria</span>
-          <span><i class="sw" style="background:#6FA37F"></i>Switzerland</span>
+          <span><i class="sw" style="background:#E56743"></i>Berlin</span>
+          <span><i class="sw" style="background:#5C87A8"></i>Remote, by listed city</span>
         </div>
         <div class="legend" id="leg-heat" hidden>
           <span class="heatscale">
@@ -774,7 +673,7 @@
              placeholder="Search title, employer or skill…"
              aria-label="Search postings by title, employer or skill">
       <select id="pfam"  aria-label="Filter by role"></select>
-      <select id="pctry" aria-label="Filter by country"></select>
+      <select id="pctry" aria-label="Filter by scope"></select>
       <select id="pcity" aria-label="Filter by city"></select>
       <select id="psen"  aria-label="Filter by seniority"></select>
       <select id="psort" aria-label="Sort postings">
@@ -840,7 +739,7 @@
     <p class="note">
       Everyday a point is added, nothing is overwritten. Days open
       and posting volume come from the same daily runs that feed the
-      rest of the page. Tracking started on 08-08-2026. Shaded days had
+      rest of the page. Shaded days had
       no pipeline run and stay empty; nothing is interpolated.
     </p>
     <div class="mapctl">
@@ -867,7 +766,7 @@
   </section>
 
   <section id="newposts-section" hidden>
-    <h2>New job postings per day (tracking since 27.08.2026)
+    <h2>New job postings per day 
       <span class="np-since"></span></h2>
     <p class="note">
       Counted by the day Adzuna lists the advert. Each colour is one
@@ -881,7 +780,7 @@
         <div id="nppick" class="pick"></div>
       </div>
       <div class="ctlrow">
-        <span class="ctl-lab">Country</span>
+        <span class="ctl-lab">Scope</span>
         <div id="npcountry" class="pick"></div>
       </div>
       <div class="ctlrow">
@@ -1016,8 +915,8 @@
           </ul>
         </figure>
         <figure class="rp-card">
-          <h4>Country</h4>
-          <p class="rp-sub">Share of this role's postings by country</p>
+          <h4>Scope</h4>
+          <p class="rp-sub">Share of this role's postings by scope</p>
           <div class="hb" id="rp-ctry"></div>
           <ul class="leg-inline sm">
             <li><i class="rp-sw"></i>This role</li>
@@ -1090,76 +989,23 @@
     </div>
     <div class="foldbody" id="limbody" hidden>
     <ul>
-     
-      
-      <li><strong>One aggregator is not the whole market</strong>, and
-          its coverage is not equally deep in all three countries.
-          Cross-country comparisons should be read as indicative.</li>
-      <li><strong>The posting date is the aggregator's</strong>, which
-          may be when it indexed the job rather than when the employer
-          published it.</li>
-      <li><strong>Roles are classified from the job title</strong> with
-          keyword rules, not from the description, which the aggregator
-          truncates.</li>
-      <li><strong>Multi-location jobs are counted more than
-          once.</strong> The aggregator returns one city per listing
-          and no remote flag, so a role advertised in a dozen offices
-          becomes a dozen rows. This inflates the headline total by
-          roughly 490 postings.</li>
-      <li><strong>The AI numbers are a floor, not a total.</strong>
-          Titles that say only "AI" or "KI" without naming a role are
-          dropped, so the six AI families cover every posting that
-          describes itself, not every posting that mentions AI.</li>
- 
-      <li><strong>Entry programmes are excluded</strong> (Ausbildung,
-          duales Studium, Werkstudent, Praktikum, Trainee), along with
-          Controlling and finance roles and data-centre infrastructure
-          jobs pulled in by keyword search.</li>
-
-
-      <li><strong>Listings link out, they are not republished.</strong>
-          The postings browser shows title, employer, city, role
-          and age, and every row links to the aggregator. Job
-          descriptions and salary estimates are not redistributed.</li>
-      <li><strong>A posting in the browser is not necessarily
-          open.</strong> It was live at the last refresh
-          (<span id="cav_updated">see the footer</span>). Nothing here
-          re-checks whether a job has since been filled or withdrawn.</li>
+      <li><strong>Remote is inferred.</strong> Adzuna has no remote flag. <em>remote</em> means the title or preview says so; <em>remote?</em> means Adzuna matched the word somewhere in the full ad, which can include hybrid jobs.</li>
+      <li><strong>One aggregator is not the whole market.</strong> Jobs that Adzuna does not index are missing.</li>
+      <li><strong>The posting date is the aggregator's,</strong> which may be when it indexed the job rather than when the employer published it.</li>
+      <li><strong>Roles are classified from the job title</strong> with keyword rules. Titles that say only "AI" or "KI" are dropped, so AI counts are a floor.</li>
+      <li><strong>Entry programmes are excluded</strong> (Ausbildung, duales Studium, Werkstudent, Praktikum, Trainee), as are finance and data-centre roles.</li>
+      <li><strong>Skills are read from a short preview</strong> of about 500 characters, so they are mention rates and not requirements.</li>
+      <li><strong>A posting is not necessarily still open.</strong> It was live at the last refresh (<span id="cav_updated">see the top of the page</span>).</li>
     </ul>
     </div>
   </section>
 
   <footer>
     <p class="byline">
-      Built by <a href="https://www.linkedin.com/in/cruckensteiner112"
-                  target="_blank" rel="noopener">Christoph
-      Ruckensteiner<svg class="li" viewBox="0 0 24 24" width="16"
-        height="16" aria-hidden="true" focusable="false"><rect width="24"
-        height="24" rx="5" fill="#0077B5"/><path fill="#fff"
-        d="M7.1 9.2H4.4V19h2.7V9.2zM5.75 8.05a1.57 1.57 0 1 0 0-3.13
-        1.57 1.57 0 0 0 0 3.13zM19.6 19h-2.7v-4.78c0-1.14-.02-2.6-1.59-2.6
-        -1.59 0-1.83 1.24-1.83 2.52V19h-2.7V9.2h2.59v1.34h.04c.36-.68
-        1.24-1.4 2.55-1.4 2.73 0 3.24 1.8 3.24 4.13V19z"/></svg
-        ><span class="sr-only"> (LinkedIn)</span></a><a class="gh" href="https://github.com/Chrisinho8"
-         target="_blank" rel="noopener" title="GitHub"><svg class="li"
-        viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
-        focusable="false"><rect width="24" height="24" rx="5"
-        fill="#24292F"/><path fill="#fff" transform="translate(4 4)"
-        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82
-        -1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
-        2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31
-        -1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32
-        -.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92
-        .08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73
-        .54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0
-        16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr-only">GitHub</span></a><a class="gh" href="#" data-mail="christoph.rucki|gmail.com"
-         title="Email"><svg class="li" viewBox="0 0 24 24" width="16"
-        height="16" aria-hidden="true" focusable="false"><rect width="24"
-        height="24" rx="5" fill="#EA4335"/><path fill="none" stroke="#fff"
-        stroke-width="1.8" stroke-linejoin="round"
-        d="M5.5 7.5h13v9h-13zM5.9 7.9 12 12.6l6.1-4.7"/></svg><span
-        class="sr-only">Email</span></a>
+      Based on
+      <a href="https://github.com/chrisinho8/dach-data-job-market"
+         target="_blank" rel="noopener">dach-data-job-market</a>
+      by Christoph Ruckensteiner (MIT)
       &middot;
       Data from <a href="https://developer.adzuna.com"
                    target="_blank" rel="noopener">Adzuna</a>
@@ -1175,7 +1021,7 @@
 
 <div id="maptip" role="tooltip"></div>
 
-<script src="app.js?v=36"></script>
+<script src="app.js?v=37"></script>
 
 
 

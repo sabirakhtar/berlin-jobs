@@ -1,0 +1,58 @@
+name: daily update
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 07:17 Berlin in winter, 08:17 in summer
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["docs/**"]     # redeploy after a site change, without fetching
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch postings and rebuild the data
+        if: github.event_name != 'push'
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: |
+          pip install -r requirements.txt
+          python src/pipeline.py
+
+      - name: Commit the new data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data state
+          git diff --cached --quiet || git commit -m "data refresh $(date -u +%F)"
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        if: hashFiles('docs/data/meta.json') != ''
+        with:
+          path: docs
+
+      - id: deploy
+        if: hashFiles('docs/data/meta.json') != ''
+        uses: actions/deploy-pages@v4
