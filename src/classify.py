@@ -105,18 +105,25 @@ def seniority(title):
     return "mid"
 
 
-# An advert that asks for strong German, against folded text.
-_DE = r"(deutsch\w*|german)"
-_STRONG = (r"(fliessend\w*|verhandlungssicher\w*|sehr gute?\w*|"
-           r"ausgezeichnet\w*|exzellent\w*|hervorragend\w*|muttersprach\w*|"
-           r"perfekt\w*|fluent|native|proficien\w*|excellent|very good|"
-           r"\bc1\b|\bc2\b)")
-FLUENT_GERMAN = re.compile(
-    _STRONG + r"[^.;]{0,40}\b" + _DE + "|" + r"\b" + _DE + r"[^.;]{0,30}" + _STRONG)
+# An advert that asks for more than basic German, against folded text.
+_DE = (r"\b(?:deutsch(?!\w)|deutschkenntniss\w*|deutschniveau|german\b|"
+       r"deutsche[rn] (?:und englische[rn] )?sprache)")
+_GOOD = (r"\b(?:gute?[rns]?|sichere?[rns]?|fundierte?\w*|fliessend\w*|"
+         r"verhandlungssicher\w*|ausgezeichnet\w*|exzellent\w*|"
+         r"hervorragend\w*|einwandfrei\w*|muttersprach\w*|perfekt\w*|"
+         r"fluent|native|proficien\w*|excellent|good|strong|solid|b2|c1|c2)\b")
+# the gap stops at a sentence end and at a separate English requirement
+_GAP = r"(?:(?!englischkenntniss|english skills)[^.;]){0,40}?"
+GOOD_GERMAN = [re.compile(_GOOD + _GAP + _DE),
+               re.compile(_DE + _GAP + _GOOD)]
+OPTIONAL = re.compile(r"^[^.;,]{0,30}?(von vorteil|vorteilhaft|wuenschenswert|"
+                      r"\bplus\b|advantage|nice to have|optional|beneficial)")
 
 
-def wants_fluent_german(description):
-    return bool(FLUENT_GERMAN.search(fold(description)))
+def wants_good_german(description):
+    text = re.sub(r"\b(mind|min)\.", r"\1", fold(description))
+    return any(not OPTIONAL.search(text[m.end():])
+               for rx in GOOD_GERMAN for m in rx.finditer(text))
 
 
 def is_agency(company):

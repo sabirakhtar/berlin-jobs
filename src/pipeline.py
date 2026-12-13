@@ -57,7 +57,7 @@ def parse(record, today):
         "seniority": c.seniority(title),
         "language": record["language"],
         # for a reader with basic German
-        "german": ("fluent" if record.get("fluent_german")
+        "german": ("good" if record.get("good_german")
                    else "advert" if record["language"] == "de" else "none"),
         "is_agency": record["agency"] or c.is_agency(company),
         "age_days": age,

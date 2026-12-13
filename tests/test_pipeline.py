@@ -52,11 +52,17 @@ def test_classify(title, family):
     ("Du sprichst fließend Deutsch", True),
     ("Fluent in German and English", True),
     ("German (C1) is required", True),
+    ("Du verfügst über gute Deutschkenntnisse in Wort und Schrift", True),
+    ("Sichere Deutsch- und Englischkenntnisse", True),
+    ("Deutschkenntnisse auf mind. C1-Niveau", True),
+    ("Du kommunizierst sicher in deutscher und englischer Sprache", True),
+    ("Sehr gute Englischkenntnisse; Deutschkenntnisse sind von Vorteil", False),
+    ("Very good English skills, German is an advantage", False),
     ("Fluent English. German is a plus.", False),
     ("Sehr gute Excel-Kenntnisse. Deutsch von Vorteil", False),
 ])
-def test_fluent_german(text, expected):
-    assert c.wants_fluent_german(text) is expected
+def test_good_german(text, expected):
+    assert c.wants_good_german(text) is expected
 
 
 @pytest.mark.parametrize("text,expected", [
@@ -83,7 +89,7 @@ def item(ref, town, title="Controller", **extra):
 
 
 def info(remote_text=False, digest="x"):
-    return {"skills": ["excel"], "language": "de", "fluent_german": False,
+    return {"skills": ["excel"], "language": "de", "good_german": False,
             "remote_text": remote_text, "digest": digest}
 
 
@@ -142,10 +148,10 @@ def test_german_level():
     posts, _ = pipeline.clean([
         rec(1, "berlin", language="en"),
         rec(2, "berlin"),
-        rec(3, "berlin", language="en", fluent_german=True),
+        rec(3, "berlin", language="en", good_german=True),
     ], TODAY)
     assert {p["company"]: p["german"] for p in posts} == {
-        "Firma 1": "none", "Firma 2": "advert", "Firma 3": "fluent"}
+        "Firma 1": "none", "Firma 2": "advert", "Firma 3": "good"}
 
 
 def test_advert_listed_in_many_cities_counts_once():

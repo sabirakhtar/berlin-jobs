@@ -65,7 +65,7 @@ def analyse(title, description):
         "skills": extract(f"{title} . {description}"),
         "language": c.language(description),
         "remote_text": c.says_remote("", description),
-        "fluent_german": c.wants_fluent_german(description),
+        "good_german": c.wants_good_german(description),
         "digest": hashlib.sha256(
             description.lower()[:200].encode()).hexdigest()[:16],
     }
@@ -131,7 +131,7 @@ def ba_record(item, info):
         "skills": info["skills"],
         "language": info["language"],
         "digest": info["digest"],
-        "fluent_german": info.get("fluent_german", False),
+        "good_german": info.get("good_german", False),
         "agency": info.get("agency", False),
         "has_salary": bool(item.get("gehaltsspanneVon")
                            or item.get("festgehalt")),
@@ -200,7 +200,7 @@ def arbeitnow_record(job):
         "skills": info["skills"],
         "language": info["language"],
         "digest": info["digest"],
-        "fluent_german": info["fluent_german"],
+        "good_german": info["good_german"],
         "agency": False,
         "has_salary": False,
         "source": "arbeitnow",

@@ -1671,7 +1671,7 @@ function pFiltered() {
     (!city || `${r.country}|${r.city}` === city) &&
     (!sen  || r.seniority   === sen) &&
     (!ger  || (ger === "none" ? r.german === "none"
-                              : r.german !== "fluent")) &&
+                              : r.german !== "good")) &&
     (!PSKILLS.size || pHits(r) > 0) &&
     (!q    || (r.title   || "").toLowerCase().includes(q)
            || (r.company || "").toLowerCase().includes(q)
@@ -1782,7 +1782,7 @@ function pRender() {
             ? "The advert is marked remote"
             : "Home office is allowed and the text mentions remote"}">remote${
             r.remote === "stated" ? "" : "?"}</span>` : ""}${
-      r.german === "fluent" ? ' <span class="flag">fluent German</span>'
+      r.german === "good" ? ' <span class="flag">good German needed</span>'
       : r.german === "none" ? ' <span class="flag">English advert</span>'
       : ' <span class="flag">German advert</span>'}${tags}</td>
       <td>${esc(r.company)}${r.is_agency
