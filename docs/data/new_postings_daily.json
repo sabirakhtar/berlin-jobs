@@ -1349,5 +1349,12 @@
   "role_family": "bi developer",
   "seniority": "senior",
   "n": 1
+ },
+ {
+  "created_date": "2026-12-12",
+  "country": "rm",
+  "role_family": "data engineer",
+  "seniority": "senior",
+  "n": 1
  }
 ]
