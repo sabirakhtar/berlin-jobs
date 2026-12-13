@@ -2,32 +2,32 @@
  {
   "skill": "python",
   "skill_category": "language",
-  "n_postings": 115,
-  "pct_postings": 53.7,
-  "avg_age_days": 42.8,
-  "snapshot_date": "2026-12-13"
- },
- {
-  "skill": "sql",
-  "skill_category": "language",
-  "n_postings": 73,
-  "pct_postings": 34.1,
-  "avg_age_days": 49.2,
+  "n_postings": 114,
+  "pct_postings": 53.5,
+  "avg_age_days": 43.1,
   "snapshot_date": "2026-12-13"
  },
  {
   "skill": "llm",
   "skill_category": "ml",
   "n_postings": 72,
-  "pct_postings": 33.6,
+  "pct_postings": 33.8,
   "avg_age_days": 58.1,
+  "snapshot_date": "2026-12-13"
+ },
+ {
+  "skill": "sql",
+  "skill_category": "language",
+  "n_postings": 72,
+  "pct_postings": 33.8,
+  "avg_age_days": 49.8,
   "snapshot_date": "2026-12-13"
  },
  {
   "skill": "azure",
   "skill_category": "cloud",
   "n_postings": 60,
-  "pct_postings": 28.0,
+  "pct_postings": 28.2,
   "avg_age_days": 62.2,
   "snapshot_date": "2026-12-13"
  },
@@ -35,7 +35,7 @@
   "skill": "aws",
   "skill_category": "cloud",
   "n_postings": 51,
-  "pct_postings": 23.8,
+  "pct_postings": 23.9,
   "avg_age_days": 59.5,
   "snapshot_date": "2026-12-13"
  },
@@ -43,7 +43,7 @@
   "skill": "cicd",
   "skill_category": "devops",
   "n_postings": 47,
-  "pct_postings": 22.0,
+  "pct_postings": 22.1,
   "avg_age_days": 43.5,
   "snapshot_date": "2026-12-13"
  },
@@ -59,7 +59,7 @@
   "skill": "etl",
   "skill_category": "practice",
   "n_postings": 36,
-  "pct_postings": 16.8,
+  "pct_postings": 16.9,
   "avg_age_days": 61.6,
   "snapshot_date": "2026-12-13"
  },
@@ -67,7 +67,7 @@
   "skill": "sap",
   "skill_category": "enterprise",
   "n_postings": 33,
-  "pct_postings": 15.4,
+  "pct_postings": 15.5,
   "avg_age_days": 55.7,
   "snapshot_date": "2026-12-13"
  },
@@ -91,7 +91,7 @@
   "skill": "databricks",
   "skill_category": "platform",
   "n_postings": 27,
-  "pct_postings": 12.6,
+  "pct_postings": 12.7,
   "avg_age_days": 70.6,
   "snapshot_date": "2026-12-13"
  },
@@ -123,7 +123,7 @@
   "skill": "datawarehouse",
   "skill_category": "practice",
   "n_postings": 21,
-  "pct_postings": 9.8,
+  "pct_postings": 9.9,
   "avg_age_days": 69.6,
   "snapshot_date": "2026-12-13"
  },
@@ -131,7 +131,7 @@
   "skill": "snowflake",
   "skill_category": "warehouse",
   "n_postings": 20,
-  "pct_postings": 9.3,
+  "pct_postings": 9.4,
   "avg_age_days": 69.5,
   "snapshot_date": "2026-12-13"
  },
@@ -139,7 +139,7 @@
   "skill": "spark",
   "skill_category": "processing",
   "n_postings": 20,
-  "pct_postings": 9.3,
+  "pct_postings": 9.4,
   "avg_age_days": 36.2,
   "snapshot_date": "2026-12-13"
  },
@@ -147,7 +147,7 @@
   "skill": "kafka",
   "skill_category": "streaming",
   "n_postings": 17,
-  "pct_postings": 7.9,
+  "pct_postings": 8.0,
   "avg_age_days": 57.2,
   "snapshot_date": "2026-12-13"
  },
@@ -179,7 +179,7 @@
   "skill": "tensorflow",
   "skill_category": "ml",
   "n_postings": 14,
-  "pct_postings": 6.5,
+  "pct_postings": 6.6,
   "avg_age_days": 64.1,
   "snapshot_date": "2026-12-13"
  },
@@ -200,18 +200,10 @@
   "snapshot_date": "2026-12-13"
  },
  {
-  "skill": "bigquery",
-  "skill_category": "warehouse",
-  "n_postings": 11,
-  "pct_postings": 5.1,
-  "avg_age_days": 41.8,
-  "snapshot_date": "2026-12-13"
- },
- {
   "skill": "sklearn",
   "skill_category": "ml",
   "n_postings": 11,
-  "pct_postings": 5.1,
+  "pct_postings": 5.2,
   "avg_age_days": 66.5,
   "snapshot_date": "2026-12-13"
  },
@@ -219,8 +211,16 @@
   "skill": "terraform",
   "skill_category": "devops",
   "n_postings": 11,
-  "pct_postings": 5.1,
+  "pct_postings": 5.2,
   "avg_age_days": 38,
+  "snapshot_date": "2026-12-13"
+ },
+ {
+  "skill": "bigquery",
+  "skill_category": "warehouse",
+  "n_postings": 10,
+  "pct_postings": 4.7,
+  "avg_age_days": 45.7,
   "snapshot_date": "2026-12-13"
  },
  {
@@ -243,7 +243,7 @@
   "skill": "tableau",
   "skill_category": "bi",
   "n_postings": 8,
-  "pct_postings": 3.7,
+  "pct_postings": 3.8,
   "avg_age_days": 31,
   "snapshot_date": "2026-12-13"
  },

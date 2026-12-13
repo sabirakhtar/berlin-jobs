@@ -71,20 +71,6 @@
  },
  {
   "country": "be",
-  "role_group": "data",
-  "role_family": "data scientist",
-  "seniority": "mid",
-  "n_postings": 8,
-  "avg_age_days": 29.2,
-  "median_age_days": 19,
-  "pct_over_7d": 75.0,
-  "pct_over_30d": 12.5,
-  "pct_over_60d": 12.5,
-  "pct_over_90d": 12.5,
-  "pct_english": 25.0
- },
- {
-  "country": "be",
   "role_group": "ai",
   "role_family": "genai / llm",
   "seniority": "senior",
@@ -96,6 +82,20 @@
   "pct_over_60d": 42.9,
   "pct_over_90d": 28.6,
   "pct_english": 28.6
+ },
+ {
+  "country": "be",
+  "role_group": "data",
+  "role_family": "data scientist",
+  "seniority": "mid",
+  "n_postings": 7,
+  "avg_age_days": 33,
+  "median_age_days": 25,
+  "pct_over_7d": 85.7,
+  "pct_over_30d": 14.3,
+  "pct_over_60d": 14.3,
+  "pct_over_90d": 14.3,
+  "pct_english": 14.3
  },
  {
   "country": "be",

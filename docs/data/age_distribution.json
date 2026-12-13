@@ -2,20 +2,20 @@
  {
   "bucket": "0-7 days",
   "sort_key": 1,
-  "n_postings": 45,
-  "pct": 21.0
+  "n_postings": 44,
+  "pct": 20.7
  },
  {
   "bucket": "8-14 days",
   "sort_key": 2,
   "n_postings": 23,
-  "pct": 10.7
+  "pct": 10.8
  },
  {
   "bucket": "15-30 days",
   "sort_key": 3,
   "n_postings": 66,
-  "pct": 30.8
+  "pct": 31.0
  },
  {
   "bucket": "31-60 days",
@@ -33,7 +33,7 @@
   "bucket": "91-180 days",
   "sort_key": 6,
   "n_postings": 26,
-  "pct": 12.1
+  "pct": 12.2
  },
  {
   "bucket": "181-365 days",

@@ -519,55 +519,55 @@
   "snapshot_date": "2026-12-13",
   "metric": "live_postings",
   "dimension": "all",
-  "value": 214.0
+  "value": 213.0
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "avg_age_days",
   "dimension": "all",
-  "value": 53.4
+  "value": 53.6
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "pct_over_60d",
   "dimension": "all",
-  "value": 25.7
+  "value": 25.8
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "python",
-  "value": 53.7
- },
- {
-  "snapshot_date": "2026-12-13",
-  "metric": "skill_pct",
-  "dimension": "sql",
-  "value": 34.1
+  "value": 53.5
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "llm",
-  "value": 33.6
+  "value": 33.8
+ },
+ {
+  "snapshot_date": "2026-12-13",
+  "metric": "skill_pct",
+  "dimension": "sql",
+  "value": 33.8
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "azure",
-  "value": 28.0
+  "value": 28.2
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "aws",
-  "value": 23.8
+  "value": 23.9
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "cicd",
-  "value": 22.0
+  "value": 22.1
  },
  {
   "snapshot_date": "2026-12-13",
@@ -579,13 +579,13 @@
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "etl",
-  "value": 16.8
+  "value": 16.9
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "sap",
-  "value": 15.4
+  "value": 15.5
  },
  {
   "snapshot_date": "2026-12-13",
@@ -603,7 +603,7 @@
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "databricks",
-  "value": 12.6
+  "value": 12.7
  },
  {
   "snapshot_date": "2026-12-13",
@@ -627,25 +627,25 @@
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "datawarehouse",
-  "value": 9.8
+  "value": 9.9
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "snowflake",
-  "value": 9.3
+  "value": 9.4
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "spark",
-  "value": 9.3
+  "value": 9.4
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "kafka",
-  "value": 7.9
+  "value": 8.0
  },
  {
   "snapshot_date": "2026-12-13",
@@ -669,7 +669,7 @@
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "tensorflow",
-  "value": 6.5
+  "value": 6.6
  },
  {
   "snapshot_date": "2026-12-13",
@@ -686,20 +686,20 @@
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
-  "dimension": "bigquery",
-  "value": 5.1
- },
- {
-  "snapshot_date": "2026-12-13",
-  "metric": "skill_pct",
   "dimension": "sklearn",
-  "value": 5.1
+  "value": 5.2
  },
  {
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "terraform",
-  "value": 5.1
+  "value": 5.2
+ },
+ {
+  "snapshot_date": "2026-12-13",
+  "metric": "skill_pct",
+  "dimension": "bigquery",
+  "value": 4.7
  },
  {
   "snapshot_date": "2026-12-13",
@@ -717,7 +717,7 @@
   "snapshot_date": "2026-12-13",
   "metric": "skill_pct",
   "dimension": "tableau",
-  "value": 3.7
+  "value": 3.8
  },
  {
   "snapshot_date": "2026-12-13",
@@ -860,18 +860,6 @@
  {
   "snapshot_date": "2026-12-13",
   "metric": "role_count",
-  "dimension": "data scientist",
-  "value": 16.0
- },
- {
-  "snapshot_date": "2026-12-13",
-  "metric": "role_avg_age_days",
-  "dimension": "data scientist",
-  "value": 34.4
- },
- {
-  "snapshot_date": "2026-12-13",
-  "metric": "role_count",
   "dimension": "genai / llm",
   "value": 15.0
  },
@@ -880,6 +868,18 @@
   "metric": "role_avg_age_days",
   "dimension": "genai / llm",
   "value": 45.2
+ },
+ {
+  "snapshot_date": "2026-12-13",
+  "metric": "role_count",
+  "dimension": "data scientist",
+  "value": 15.0
+ },
+ {
+  "snapshot_date": "2026-12-13",
+  "metric": "role_avg_age_days",
+  "dimension": "data scientist",
+  "value": 36.5
  },
  {
   "snapshot_date": "2026-12-13",
@@ -1029,6 +1029,6 @@
   "snapshot_date": "2026-12-13",
   "metric": "ai_share_of_market",
   "dimension": "all",
-  "value": 34.5
+  "value": 34.8
  }
 ]

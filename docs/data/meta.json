@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-13",
- "live_postings": 214,
- "employers": 134,
- "avg_age_days": 53.4,
- "median_age_days": 23,
- "pct_over_60d": 25.7,
+ "live_postings": 213,
+ "employers": 133,
+ "avg_age_days": 53.6,
+ "median_age_days": 24,
+ "pct_over_60d": 25.8,
  "quarantined": 0,
  "quarantine_rate": 0.0,
- "postings_published": 214,
+ "postings_published": 213,
  "matcher_precision": null,
  "matcher_recall": null
 }

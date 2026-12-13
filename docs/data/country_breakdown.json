@@ -1,16 +1,16 @@
 [
  {
   "country": "be",
-  "n_postings": 159,
-  "employers": 91,
-  "avg_age_days": 52.4,
+  "n_postings": 158,
+  "employers": 90,
+  "avg_age_days": 52.7,
   "median_age_days": 20,
-  "pct_over_30d": 34.0,
-  "pct_over_60d": 24.5,
-  "pct_over_90d": 18.2,
-  "pct_english": 23.3,
-  "pct_with_salary": 15.1,
-  "pct_agency": 16.4
+  "pct_over_30d": 34.2,
+  "pct_over_60d": 24.7,
+  "pct_over_90d": 18.4,
+  "pct_english": 22.8,
+  "pct_with_salary": 15.2,
+  "pct_agency": 16.5
  },
  {
   "country": "rm",

@@ -38,18 +38,18 @@
  {
   "country": "be",
   "city": "berlin",
-  "role_family": "data scientist",
-  "n_postings": 12,
-  "avg_age_days": 38.5,
-  "pct_english": 33.3,
-  "pct_agency": 8.3
+  "role_family": "ai engineer",
+  "n_postings": 11,
+  "avg_age_days": 18.5,
+  "pct_english": 27.3,
+  "pct_agency": 9.1
  },
  {
   "country": "be",
   "city": "berlin",
-  "role_family": "ai engineer",
+  "role_family": "data scientist",
   "n_postings": 11,
-  "avg_age_days": 18.5,
+  "avg_age_days": 41.7,
   "pct_english": 27.3,
   "pct_agency": 9.1
  },
