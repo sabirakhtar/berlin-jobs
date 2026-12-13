@@ -25,14 +25,17 @@ BA_JOB_PAGE = "https://www.arbeitsagentur.de/jobsuche/jobdetail/"
 ARBEITNOW = "https://www.arbeitnow.com/api/job-board-api"
 
 QUERIES = [
-    "data engineer", "data analyst", "data scientist", "data science",
-    "analytics engineer", "data architect", "data warehouse",
-    "data governance", "Datenanalyst", "Dateningenieur",
-    "Business Intelligence", "ETL", "machine learning", "MLOps",
-    "AI Engineer", "KI Engineer", "KI Entwickler",
+    "FP&A", "Financial Planning", "Controller", "Controlling",
+    "Finanzcontroller", "Werkscontroller", "Cost Controller",
+    "Supply Chain Finance", "Finance Business Partner",
+    "Commercial Finance", "Strategic Finance", "Financial Analyst",
+    "Finance Manager", "Head of Finance", "Finance Transformation",
+    "Senior Finance Analyst", "Finance Analyst", "FP&A Analyst",
+    "FP&A Manager", "Senior Finance Business Partner",
+    "Operations Finance", "Supply Chain Controller", "Finanzanalyst",
 ]
 PAGE_SIZE = 500
-MAX_PAGES = 4
+MAX_PAGES = 6
 ARBEITNOW_PAGES = 20
 
 
@@ -62,6 +65,7 @@ def analyse(title, description):
         "skills": extract(f"{title} . {description}"),
         "language": c.language(description),
         "remote_text": c.says_remote("", description),
+        "fluent_german": c.wants_fluent_german(description),
         "digest": hashlib.sha256(
             description.lower()[:200].encode()).hexdigest()[:16],
     }
@@ -110,7 +114,7 @@ def ba_city(item):
 
 
 def ba_record(item, info):
-    title = (item.get("stellenangebotsTitel") or "").strip()
+    title = html.unescape(item.get("stellenangebotsTitel") or "").strip()
     city, _ = ba_city(item)
     in_title = c.says_remote(title, "")
     partly = c.partly_remote(title)
@@ -127,6 +131,7 @@ def ba_record(item, info):
         "skills": info["skills"],
         "language": info["language"],
         "digest": info["digest"],
+        "fluent_german": info.get("fluent_german", False),
         "agency": info.get("agency", False),
         "has_salary": bool(item.get("gehaltsspanneVon")
                            or item.get("festgehalt")),
@@ -195,6 +200,7 @@ def arbeitnow_record(job):
         "skills": info["skills"],
         "language": info["language"],
         "digest": info["digest"],
+        "fluent_german": info["fluent_german"],
         "agency": False,
         "has_salary": False,
         "source": "arbeitnow",

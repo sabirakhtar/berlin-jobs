@@ -56,6 +56,9 @@ def parse(record, today):
         "role_family": family,
         "seniority": c.seniority(title),
         "language": record["language"],
+        # for a reader with basic German
+        "german": ("fluent" if record.get("fluent_german")
+                   else "advert" if record["language"] == "de" else "none"),
         "is_agency": record["agency"] or c.is_agency(company),
         "age_days": age,
         "created_date": created.isoformat(),
@@ -94,6 +97,7 @@ def clean(records, today):
                 if p["source"] == "arbeitsagentur"}
     keep = [p for p in seen.values()
             if p["role_family"] in c.KEEP
+            and p["seniority"] != "junior"
             and p["age_days"] <= MAX_AGE_DAYS
             and (p["city"] == "berlin" or p["remote"])
             and (p["source"] == "arbeitsagentur" or job(p) not in official)]
@@ -239,7 +243,7 @@ def aggregate(posts, today):
             by_role.append({**base, "role_postings": len(fam),
                             "pct_role_postings": share,
                             "avg_age_days": mean_age(g)})
-            if rf in c.AI_FAMILIES:
+            if rf in ():
                 by_ai.append({**base, "pct_of_family": share})
     t["skill_by_role"] = by_role
     t["ai_skill_by_family"] = by_ai

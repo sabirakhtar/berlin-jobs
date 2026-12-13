@@ -1,14 +1,10 @@
-"""Title classification, city normalisation and remote detection.
-
-The role patterns are ported unchanged from the original Databricks
-notebook 03 (chrisinho8/dach-data-job-market).
-"""
+"""Finance title classification, city, remote and German detection."""
 
 import re
 
 AGENCY = (r"(consulting|personal|recruit|staffing|hays|"
           r"randstad|michael page|robert half|experis|"
-          r"gulp|solcom|amoria|darwin|huzzle|talent)")
+          r"gulp|solcom|arbeitsvermitt|^dis ag|perzukunft|amoria|darwin|huzzle|talent)")
 
 INVALID = (r"^initiativbewerbung|initiativbewerbung|talentpool|"
            r"^deine aufgaben|^\"+title|^zum \d|^wachstum durch")
@@ -20,107 +16,47 @@ ENTRY = (r"\bausbildung\b|duales? studium|dualer bachelor|"
          r"\bdhbw\b|\bhwr\b|b\.\s?a\.\s+in\b|"
          r"^b\.\s?a\.|abschlussarbeit")
 
-DATACENTRE = r"data\s*cent(er|re)|rechenzentrum|\bdceo\b"
+# Accounting, tax and audit work, unless the title also says
+# controlling or FP&A.
+BOOKKEEPING = (r"buchhalt|accountant|accounting|accounts (payable|receivable)|"
+               r"kreditor|debitor|payroll|lohn|steuer|\btax\b|\baudit|"
+               r"revision|wirtschaftspruef|credit controll|treasury")
 
-FINANCE = (r"controlling|\bcontroller\b|finanzen|buchhalt|"
-           r"\bfp&a\b|financial planning|finance transformation|"
-           r"finance\s*&\s*accounting|finance business partner|"
-           r"kaufmaennisch|vertriebscontrolling|"
-           r"finance-consulting|finance solutions|"
-           r"transaction advisory")
+# "Controller" also means hardware, software, documents and tickets.
+NOT_FINANCE = (r"embedded|firmware|hardware|software|engineer|entwickler|"
+               r"developer|ingenieur|\bsps\b|\bplc\b|motion|flight|air traffic|"
+               r"document|quality|qualitaet|fahrausweis|kontrolleur|"
+               r"finanzberat|financial advisor|versicherung|immobilienmakler|"
+               r"vertriebsmitarbeiter|sales representative")
 
-R_ARCHITECT = r"data\s+[\w\s\-&/]*architect|datenarchitekt"
-R_ANALYTICS_ENG = r"analytics engineer"
-R_ENGINEER = (r"data engineer|dateningenieur|\bbig data\b|"
-              r"data platform|data scraping|data processing|"
-              r"data\s*&\s*ai[\s\-]*engineer|"
-              r"data\s+(migration|integration|pipeline)|"
-              r"datenbankadministrator|database administrator|"
-              r"\bdba\b")
-R_DWH = (r"data warehouse|\bdwh\b|\betl\b|\bdbt\b|sap bw|"
-         r"datasphere|data.?lake|data vault|data modeler|"
-         r"data mesh|business data cloud")
-R_GOVERNANCE = (r"data governance|data quality|data privacy|"
-                r"master data|data steward|data management|"
-                r"data strategy|data protection")
-R_SCIENTIST = r"data scientist|data science"
-R_ANALYST = r"data analyst|datenanalyst|\bbi analyst"
-R_CONSULTANT = (r"data\s*&\s*ai|data and ai|data\s*&\s*analytics|"
-                r"data analytics|data consultant|daten- und "
-                r"prozessanalyse|\bdata expert\b|data insights|"
-                r"\bit\s*&\s*data\b|business data")
-R_BI = (r"\bbi\b|business intelligence|power ?bi|\btableau\b|"
-        r"\bqlik\b|\bcelonis\b|sap analytics|process mining|"
-        r"process intelligence|\bsac\b|reporting analyst|"
-        r"\bjedox\b")
-
-R_GENAI = (r"\bgenai\b|\bgen[\s\-]?ai\b|generative ai|generative ki|"
-           r"\bllms?\b|\bllmops\b|large language model|"
-           r"sprachmodell|foundation model|grundlagenmodell|"
-           r"\brag\b|retrieval[\s\-]augmented|"
-           r"prompt[\s\-]?engineer|agentic|\bai agent|\bki[\s\-]agent|"
-           r"conversational ai|chatbot engineer|"
-           r"\bai[\s\-]native|copilot engineer")
-R_MLOPS = (r"\bmlops\b|\bml[\s\-]?ops\b|\bmodel ops\b|"
-           r"ml[\s\-](platform|infrastructure|infra|engineer[\s\-]platform)|"
-           r"machine learning (platform|infrastructure|infra|operations)|"
-           r"model (serving|deployment|monitoring)|"
-           r"\bai (platform|infrastructure|infra)\b|"
-           r"\bki[\s\-]plattform\b|feature store")
-R_ML = (r"mas?chine\s*learning|\bml[\s\-]?engineer|\bml[\s\-]?ingenieur|"
-        r"maschinelles lernen|deep learning|\bdl engineer\b|"
-        r"reinforcement learning|bestaerkendes lernen|"
-        r"computer vision|bildverarbeitung|bilderkennung|"
-        r"\bnlp\b|natural language processing|"
-        r"sprachverarbeitung|speech recognition|spracherkennung|"
-        r"\bai/ml\b|\bai\s*&\s*ml\b|recommender|"
-        r"predictive model|forecasting engineer")
-R_AI_RESEARCH = (r"applied scientist|research scientist|"
-                 r"research engineer|forschungsingenieur|"
-                 r"\bai research|\bki[\s\-]forsch|"
-                 r"machine learning (researcher|scientist)|"
-                 r"\bphd\b.*\b(ai|ml)\b")
-R_AI_CONSULT = (r"\bai\s+(consultant|consulting|architect|advisor|"
-                r"strategy|strateg|transformation|solution|"
-                r"presales|sales engineer|product manager|"
-                r"product owner|governance|ethics|compliance)|"
-                r"\bki[\s\-]?(berater|architekt|strategie|"
-                r"transformation)|"
-                r"artificial intelligence (consultant|architect|"
-                r"strategy|advisor)|"
-                r"(consultant|architect|berater)\s+(fuer\s+)?"
-                r"(ai|ki|artificial intelligence)\b")
-R_AI_ENGINEER = (r"\bai\s*[\-/]?\s*(engineer|developer|entwickler|"
-                 r"specialist|spezialist|expert)|"
-                 r"\bki\s*[\-/]?\s*(engineer|developer|entwickler|"
-                 r"spezialist|experte)|"
-                 r"artificial intelligence engineer|"
-                 r"\bai software engineer\b")
-R_AI_OTHER = (r"\bai\b|\bki\b|artificial intelligence|"
-              r"kuenstliche intelligenz")
-
-# The order is the classifier: excludes, data families, AI families.
+# The order is the classifier: the most specific family first.
 ORDER = [
-    ("invalid", INVALID), ("entry programme", ENTRY),
-    ("data centre", DATACENTRE), ("finance", FINANCE),
-    ("data architect", R_ARCHITECT),
-    ("analytics engineer", R_ANALYTICS_ENG),
-    ("data engineer", R_ENGINEER), ("dwh / etl", R_DWH),
-    ("data governance", R_GOVERNANCE),
-    ("data scientist", R_SCIENTIST), ("data analyst", R_ANALYST),
-    ("data consultant", R_CONSULTANT), ("bi developer", R_BI),
-    ("ai research", R_AI_RESEARCH), ("genai / llm", R_GENAI),
-    ("mlops", R_MLOPS), ("ml engineer", R_ML),
-    ("ai consultant", R_AI_CONSULT), ("ai engineer", R_AI_ENGINEER),
-    ("ai (other)", R_AI_OTHER),
+    ("finance data & systems",
+     r"finan\w*[\s\-&/]*(bi\b|data|system|transformation|analytics|"
+     r"automation|digital)|(bi|data|systems?) (analyst|manager|lead)\b.*"
+     r"(finance|controlling)|sap[\s\-/]*(s/4\s*)?(fi\b|co\b|fico|fi/co)"),
+    ("supply chain finance",
+     r"(supply chain|operations|logisti\w*|produktion\w*|production|werk\w*|"
+     r"plant|inventory|procurement|einkauf\w*|cost|kosten\w*)"
+     r"[\s\-&/]*([a-z]+[\s\-&/]+)?(controll\w*|finance|fp&a)|"
+     r"werkscontroll|kostencontroll|operational finance"),
+    ("fp&a", r"fp\s*&\s*a|\bfpa\b|financial planning|finanzplanung"),
+    ("business partnering",
+     r"(finance|financial) business partner|business partner\w* "
+     r"(finance|controlling)|finance partner|finance\s*(&|and|und)\s*business partner|"
+     r"commercial (finance|controll\w*)|"
+     r"vertriebscontroll|sales controll"),
+    ("strategy & analysis",
+     r"strategic finance|finance strateg|financial analyst|finance analyst|"
+     r"finanzanalyst|business analyst.*finance|commercial analyst|"
+     r"analyst\W+(\(?m/w/d\)?\W+)?(of |in )?finance"),
+    ("controlling",
+     r"controll(er|ing)|finance manager|finance lead|head of finance|"
+     r"leit(er|ung) finanz|finance director|director finance|"
+     r"manager\W+finance"),
 ]
 
-DATA_FAMILIES = ["data engineer", "data analyst", "data scientist",
-                 "data architect", "analytics engineer", "dwh / etl",
-                 "data governance", "data consultant", "bi developer"]
-AI_FAMILIES = ["ai engineer", "genai / llm", "ml engineer", "mlops",
-               "ai consultant", "ai research"]
-KEEP = DATA_FAMILIES + AI_FAMILIES
+KEEP = [family for family, _ in ORDER]
 
 # Stated in the title or the visible part of the description. "Hybrid"
 # and a bare "Homeoffice" perk deliberately do not count.
@@ -139,6 +75,14 @@ def fold(s):
 
 def classify(title):
     n = fold(title)
+    if re.search(INVALID, n):
+        return "invalid"
+    if re.search(ENTRY, n):
+        return "entry programme"
+    if re.search(NOT_FINANCE, n):
+        return "other"
+    if re.search(BOOKKEEPING, n) and not re.search(r"controll|fp\s*&\s*a", n):
+        return "bookkeeping"
     for family, rx in ORDER:
         if re.search(rx, n):
             return family
@@ -146,20 +90,33 @@ def classify(title):
 
 
 def role_group(family):
-    if family in AI_FAMILIES:
-        return "ai"
-    return "data" if family in DATA_FAMILIES else "excluded"
+    return "finance" if family in KEEP else "excluded"
 
 
 def seniority(title):
     n = fold(title)
-    if re.search(r"\b(senior|sr\.?|lead|principal|head|director|"
-                 r"staff|chief|vp)\b", n):
+    if re.search(r"\b(senior|sr\.?|lead|teamlead|teamleit\w*|leiter\w*|"
+                 r"leitung|principal|head|director|chief|cfo)\b", n):
         return "senior"
     if re.search(r"\b(junior|jr\.?|entry|graduate|absolvent|"
-                 r"einsteiger|associate)\b", n):
+                 r"einsteiger|associate)\b|absolvent|einsteiger|assisten[tz]|"
+                 r"sachbearbeiter|verwaltungsangestellt", n):
         return "junior"
     return "mid"
+
+
+# An advert that asks for strong German, against folded text.
+_DE = r"(deutsch\w*|german)"
+_STRONG = (r"(fliessend\w*|verhandlungssicher\w*|sehr gute?\w*|"
+           r"ausgezeichnet\w*|exzellent\w*|hervorragend\w*|muttersprach\w*|"
+           r"perfekt\w*|fluent|native|proficien\w*|excellent|very good|"
+           r"\bc1\b|\bc2\b)")
+FLUENT_GERMAN = re.compile(
+    _STRONG + r"[^.;]{0,40}\b" + _DE + "|" + r"\b" + _DE + r"[^.;]{0,30}" + _STRONG)
+
+
+def wants_fluent_german(description):
+    return bool(FLUENT_GERMAN.search(fold(description)))
 
 
 def is_agency(company):

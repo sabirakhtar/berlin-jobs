@@ -20,16 +20,9 @@ const CATS = [CORAL, STEEL, SAGE, AMBER, PLUM, TEAL,
    families share the warm end of the palette and the data families
    the cool end, which makes the AI block readable as a block.     */
 const ROLE_COLOUR = {
-  "ai engineer":   CORAL,  "genai / llm":   DEEP,
-  "ml engineer":   CLAY,   "mlops":         RUST,
-  "ai consultant": AMBER,  "ai research":   SAND,
-  "ai / ml":       CORAL,          /* pre-split snapshots */
-
-  "data engineer":      STEEL,  "data analyst":    SAGE,
-  "data scientist":     TEAL,   "data architect":  INDIGO,
-  "analytics engineer": MOSS,   "dwh / etl":       OCEAN,
-  "data governance":    PLUM,   "data consultant": OLIVE,
-  "bi developer":       ROSE
+  "fp&a": CORAL, "controlling": STEEL, "supply chain finance": SAGE,
+  "business partnering": AMBER, "strategy & analysis": PLUM,
+  "finance data & systems": TEAL
 };
 
 /* falls back to the cycle for any family the map has not seen */
@@ -60,6 +53,7 @@ const live    = rows => rows.filter(r => isLive(r.role_family));
 /* Tool categories are published as snake_case identifiers. Rewrite
    them for display only; the pipeline values must not change.     */
 const SKILL_CAT_LABEL = {
+  finance_system: "Finance systems", finance_practice: "Finance practice",
   ml_framework: "ML frameworks",
   mlops:        "MLOps",
   genai:        "Generative AI",
@@ -84,6 +78,13 @@ const scat = c => SKILL_CAT_LABEL[c] || String(c).replace(/_/g, " ");
 /* Skills are published as dictionary keys ("ai_agents", "powerbi").
    Display names only; filters and searches keep the keys.          */
 const SKILL_LABEL = {
+  s4hana: "SAP S/4HANA", sapfico: "SAP FI/CO", d365: "Dynamics 365",
+  netsuite: "NetSuite", datev: "DATEV", lucanet: "LucaNet",
+  epm_tools: "Planning tools", vba: "VBA", budgeting: "Budgeting",
+  forecasting: "Forecasting", month_end: "Month-end close",
+  variance: "Variance analysis", ifrs: "IFRS / US GAAP", hgb: "HGB",
+  cost_accounting: "Cost accounting", supply_chain: "Supply chain",
+  business_partnering: "Business partnering",
   ai_agents: "AI agents", ai_eval: "AI evaluation", airflow: "Airflow",
   aws: "AWS", azure: "Azure", azureml: "Azure ML", bigquery: "BigQuery",
   cicd: "CI/CD", cv: "Computer vision", databricks: "Databricks",
@@ -107,10 +108,10 @@ const SKILL_LABEL = {
   keras: "Keras", wandb: "Weights & Biases", kubeflow: "Kubeflow"
 };
 const slab = k => SKILL_LABEL[k] || String(k).replace(/_/g, " ");
-/* Generative-AI skills: the "genai" category of skill_demand.json,
+/* Finance practices: the "genai" category of skill_demand.json,
    which tops this list up when it loads. */
-const GENAI = new Set(["ai_agents", "llm", "genai", "prompting", "rag",
-  "openai_api", "ai_eval", "finetuning", "langchain", "vectordb"]);
+const GENAI = new Set(["budgeting", "forecasting", "month_end", "variance",
+  "ifrs", "hgb", "cost_accounting", "supply_chain", "business_partnering"]);
 
 /* "country" in the data is the scope: be = listed in Berlin,
    rm = remote, based elsewhere in Germany */
@@ -222,6 +223,11 @@ const cityName = s => {
    not change. Only the labels shown to a reader are rewritten, so
    nothing downstream of gold breaks.                              */
 const ROLE_LABEL = {
+  "fp&a": "FP&A", "controlling": "Controlling",
+  "supply chain finance": "Supply Chain and Ops Finance",
+  "business partnering": "Finance Business Partner",
+  "strategy & analysis": "Strategy and Analysis",
+  "finance data & systems": "Finance Data and Systems",
   /* the seven AI families that replaced the single "ai / ml" one */
   "ai engineer":        "AI Engineer",
   "genai / llm":        "GenAI / LLM Engineer",
@@ -558,7 +564,7 @@ get("meta").then(m => {
     [CORAL, m.live_postings.toLocaleString(), "Live postings",
      "Berlin and remote Germany"],
     [STEEL, m.employers.toLocaleString(), "Employers",
-     "advertising at least one data role"],
+     "advertising at least one finance role"],
     [CLAY, Math.round(m.avg_age_days) + " days", "Mean days open",
      ratio ? `${ratio}× the median of ${m.median_age_days} days`
            : ""],
@@ -650,7 +656,6 @@ Promise.all([get("country_breakdown"), get("city_role_breakdown")])
       <dl>
         <dt>Mean age</dt><dd>${Math.round(r.avg_age_days)} days</dd>
         <dt>Open &gt; 60 days</dt><dd>${r.pct_over_60d}%</dd>
-        <dt>AI roles</dt><dd>${aiPct[r.country] ?? "-"}%</dd>
         <dt>In English</dt><dd>${r.pct_english}%</dd>
         <dt>Salary shown</dt><dd>${r.pct_with_salary ?? "-"}%</dd>
       </dl>
@@ -1656,6 +1661,7 @@ function pFiltered() {
   const ctry = $p("pctry").value;
   const city = $p("pcity").value;
   const sen  = $p("psen").value;
+  const ger  = $p("pger").value;
 
   let out = POSTINGS.filter(r =>
     (!fam  || r.role_family === fam) &&
@@ -1664,6 +1670,8 @@ function pFiltered() {
        so do several smaller names */
     (!city || `${r.country}|${r.city}` === city) &&
     (!sen  || r.seniority   === sen) &&
+    (!ger  || (ger === "none" ? r.german === "none"
+                              : r.german !== "fluent")) &&
     (!PSKILLS.size || pHits(r) > 0) &&
     (!q    || (r.title   || "").toLowerCase().includes(q)
            || (r.company || "").toLowerCase().includes(q)
@@ -1773,7 +1781,10 @@ function pRender() {
         ? ` <span class="flag" title="${r.remote === "stated"
             ? "The advert is marked remote"
             : "Home office is allowed and the text mentions remote"}">remote${
-            r.remote === "stated" ? "" : "?"}</span>` : ""}${tags}</td>
+            r.remote === "stated" ? "" : "?"}</span>` : ""}${
+      r.german === "fluent" ? ' <span class="flag">fluent German</span>'
+      : r.german === "none" ? ' <span class="flag">English advert</span>'
+      : ' <span class="flag">German advert</span>'}${tags}</td>
       <td>${esc(r.company)}${r.is_agency
             ? ' <span class="flag">agency</span>' : ""}</td>
       <td>${!r.city || r.city === "unknown"
@@ -1824,6 +1835,8 @@ function openPostings(filter) {
   const sec = $p("postings-section");
   if (!sec || sec.hidden) return;
   $p("pq").value    = filter.q        || "";
+  /* a chart counts every posting, so a drill-down shows every one */
+  $p("pger").value  = "";
   $p("pfam").value  = filter.family   || "";
   $p("pctry").value = filter.country  || "";
   $p("pcity").value = "";
@@ -1890,7 +1903,7 @@ get("postings").then(d => {
     $p("pskillchips").innerHTML = list.map(x =>
       `<button type="button" data-skill="${esc(x)}"
                aria-pressed="${PSKILLS.has(x)}">` +
-      `${esc(x)}<span class="n">${skCount[x].toLocaleString()}</span>` +
+      `${esc(slab(x))}<span class="n">${skCount[x].toLocaleString()}</span>` +
       `</button>`).join("");
 
     const more = $p("pskillmore");
@@ -1957,7 +1970,7 @@ get("postings").then(d => {
   pCitiesRefresh = pCities;
   pCities();
 
-  ["pq", "pfam", "pctry", "pcity", "psen", "psort"].forEach(id =>
+  ["pger", "pq", "pfam", "pctry", "pcity", "psen", "psort"].forEach(id =>
     $p(id).addEventListener(id === "pq" ? "input" : "change", () => {
       if (id === "pctry") pCities();
       /* any filter change makes the old page number meaningless:
@@ -1967,6 +1980,7 @@ get("postings").then(d => {
     }));
 
   $p("pclear").addEventListener("click", () => {
+    $p("pger").value = "basic";
     ["pq", "pfam", "pctry", "pcity", "psen"]
       .forEach(id => $p(id).value = "");
     $p("psort").value = "new";
@@ -2725,7 +2739,7 @@ get("history").then(h => {
         ["Avg days open",   "age",      v => Math.round(v) + " d"],
         ["% in English",    "english",  v => v + "%"],
         ["% via agency",    "agency",   v => v + "%"],
-        ["% AI roles",      "ai",       v => v + "%"]
+        
       ];
       const AX_ROLE = [
         ["Live listings", "listings", v => v.toLocaleString()],
@@ -3393,8 +3407,7 @@ function initRoleProfiles() {
   }
 
   /* chips: data roles, then AI roles, biggest first */
-  $("rp-chips").innerHTML = [["Data roles", r => !isAI(r)],
-                             ["AI roles", r => isAI(r)]].map(([lab, f]) =>
+  $("rp-chips").innerHTML = [["Finance roles", () => true]].map(([lab, f]) =>
     `<div class="rp-chiprow"><span class="lab">${lab}</span>` +
     roles.filter(f).map(rf =>
       `<button type="button" class="chip" data-rf="${esc(rf)}"
@@ -3420,7 +3433,7 @@ function initRoleProfiles() {
     const ai = isAI(cur);
     $("rp-chips").querySelectorAll("button").forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.rf === cur)));
-    $("rp-tag").textContent = ai ? "AI role" : "Data role";
+    $("rp-tag").textContent = "Finance role";
     $("rp-tag").style.background = ai ? CORAL : STEEL;
     $("rp-name").textContent = name;
     $("rp-posts").textContent = `See all ${nf(x.n)} ${name} postings ↑`;
@@ -3500,7 +3513,7 @@ function initRoleProfiles() {
   draw();
   /* the GenAI set may grow once skill_demand.json is in */
   get("skill_demand").then(sd => {
-    (sd || []).forEach(r => { if (r.skill_category === "genai") GENAI.add(r.skill); });
+    (sd || []).forEach(r => { if (r.skill_category === "finance_practice") GENAI.add(r.skill); });
     draw();
   });
 }
@@ -3511,7 +3524,7 @@ function initRoleProfiles() {
 get("skill_demand").then(sd => {
   const sec = document.getElementById("vocab-section");
   if (!Array.isArray(sd) || !sd.length) return;
-  sd.forEach(r => { if (r.skill_category === "genai") GENAI.add(r.skill); });
+  sd.forEach(r => { if (r.skill_category === "finance_practice") GENAI.add(r.skill); });
   if (!sec) return;   /* the top-15 panel was removed from the page */
   const isG = r => GENAI.has(r.skill);
   const top = sd.slice().sort((a, b) =>
@@ -3525,7 +3538,7 @@ get("skill_demand").then(sd => {
     color: isG(r) ? CORAL : STEEL, val: r.pct_postings.toFixed(1) + "%",
     tip: `<b>${esc(slab(r.skill))}</b><em>${r.pct_postings}%</em> of ` +
          `postings (${nf(r.n_postings)})` +
-         (isG(r) ? "<br>Generative-AI skill" : "")
+         (isG(r) ? "<br>Finance practice" : "")
   }));
   const half = Math.ceil(rows.length / 2);
   hbars(document.getElementById("vocab-a"), rows.slice(0, half),
