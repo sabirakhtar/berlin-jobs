@@ -22,7 +22,7 @@ deploys `docs/` to a Cloudflare Worker.
 
 ## Privacy
 
-Keep this repository private. Never commit a CV or profile export.
+Never commit a CV, profile export, name, email address or secret to this repository.
 
 The site is protected by Cloudflare Access, configured in the Cloudflare
 dashboard (Workers & Pages > berlin-data-jobs > Access, **All traffic**, one
