@@ -123,7 +123,7 @@
   "country": "be",
   "role_family": "controlling",
   "seniority": "mid",
-  "n": 1
+  "n": 2
  },
  {
   "created_date": "2026-06-23",
@@ -880,5 +880,40 @@
   "role_family": "fp&a",
   "seniority": "senior",
   "n": 1
+ },
+ {
+  "created_date": "2026-12-14",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 2
+ },
+ {
+  "created_date": "2026-12-14",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "senior",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-14",
+  "country": "be",
+  "role_family": "finance data & systems",
+  "seniority": "mid",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-14",
+  "country": "be",
+  "role_family": "supply chain finance",
+  "seniority": "mid",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-15",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 2
  }
 ]

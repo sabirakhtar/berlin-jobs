@@ -2,43 +2,43 @@
  {
   "bucket": "0-7 days",
   "sort_key": 1,
-  "n_postings": 44,
-  "pct": 23.9
+  "n_postings": 42,
+  "pct": 23.1
  },
  {
   "bucket": "8-14 days",
   "sort_key": 2,
-  "n_postings": 27,
-  "pct": 14.7
+  "n_postings": 25,
+  "pct": 13.7
  },
  {
   "bucket": "15-30 days",
   "sort_key": 3,
-  "n_postings": 44,
-  "pct": 23.9
+  "n_postings": 49,
+  "pct": 26.9
  },
  {
   "bucket": "31-60 days",
   "sort_key": 4,
-  "n_postings": 22,
-  "pct": 12.0
+  "n_postings": 19,
+  "pct": 10.4
  },
  {
   "bucket": "61-90 days",
   "sort_key": 5,
-  "n_postings": 19,
-  "pct": 10.3
+  "n_postings": 18,
+  "pct": 9.9
  },
  {
   "bucket": "91-180 days",
   "sort_key": 6,
-  "n_postings": 15,
-  "pct": 8.2
+  "n_postings": 13,
+  "pct": 7.1
  },
  {
   "bucket": "181-365 days",
   "sort_key": 7,
-  "n_postings": 13,
-  "pct": 7.1
+  "n_postings": 16,
+  "pct": 8.8
  }
 ]
