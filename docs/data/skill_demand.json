@@ -3,63 +3,63 @@
   "skill": "forecasting",
   "skill_category": "finance_practice",
   "n_postings": 108,
-  "pct_postings": 49.1,
-  "avg_age_days": 41.5,
+  "pct_postings": 50.5,
+  "avg_age_days": 40.6,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "excel",
   "skill_category": "bi",
-  "n_postings": 99,
-  "pct_postings": 45.0,
-  "avg_age_days": 40.5,
+  "n_postings": 96,
+  "pct_postings": 44.9,
+  "avg_age_days": 41.3,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "variance",
   "skill_category": "finance_practice",
-  "n_postings": 74,
+  "n_postings": 72,
   "pct_postings": 33.6,
-  "avg_age_days": 47.7,
+  "avg_age_days": 48.8,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "sap",
   "skill_category": "enterprise",
-  "n_postings": 73,
-  "pct_postings": 33.2,
-  "avg_age_days": 60.2,
+  "n_postings": 70,
+  "pct_postings": 32.7,
+  "avg_age_days": 60.3,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "budgeting",
   "skill_category": "finance_practice",
-  "n_postings": 69,
-  "pct_postings": 31.4,
-  "avg_age_days": 41.3,
-  "snapshot_date": "2026-12-16"
- },
- {
-  "skill": "hgb",
-  "skill_category": "finance_practice",
-  "n_postings": 26,
-  "pct_postings": 11.8,
-  "avg_age_days": 58.2,
+  "n_postings": 65,
+  "pct_postings": 30.4,
+  "avg_age_days": 41.6,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "powerbi",
   "skill_category": "bi",
   "n_postings": 25,
-  "pct_postings": 11.4,
+  "pct_postings": 11.7,
   "avg_age_days": 63.3,
+  "snapshot_date": "2026-12-16"
+ },
+ {
+  "skill": "hgb",
+  "skill_category": "finance_practice",
+  "n_postings": 24,
+  "pct_postings": 11.2,
+  "avg_age_days": 61.9,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "business_partnering",
   "skill_category": "finance_practice",
   "n_postings": 22,
-  "pct_postings": 10.0,
+  "pct_postings": 10.3,
   "avg_age_days": 38.4,
   "snapshot_date": "2026-12-16"
  },
@@ -67,39 +67,31 @@
   "skill": "ifrs",
   "skill_category": "finance_practice",
   "n_postings": 17,
-  "pct_postings": 7.7,
+  "pct_postings": 7.9,
   "avg_age_days": 70.4,
-  "snapshot_date": "2026-12-16"
- },
- {
-  "skill": "month_end",
-  "skill_category": "finance_practice",
-  "n_postings": 14,
-  "pct_postings": 6.4,
-  "avg_age_days": 26.7,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "datev",
   "skill_category": "finance_system",
   "n_postings": 13,
-  "pct_postings": 5.9,
+  "pct_postings": 6.1,
   "avg_age_days": 47.9,
   "snapshot_date": "2026-12-16"
  },
  {
-  "skill": "s4hana",
-  "skill_category": "finance_system",
+  "skill": "month_end",
+  "skill_category": "finance_practice",
   "n_postings": 13,
-  "pct_postings": 5.9,
-  "avg_age_days": 107.2,
+  "pct_postings": 6.1,
+  "avg_age_days": 26.7,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "sql",
   "skill_category": "language",
   "n_postings": 13,
-  "pct_postings": 5.9,
+  "pct_postings": 6.1,
   "avg_age_days": 63.2,
   "snapshot_date": "2026-12-16"
  },
@@ -107,15 +99,23 @@
   "skill": "cost_accounting",
   "skill_category": "finance_practice",
   "n_postings": 12,
-  "pct_postings": 5.5,
+  "pct_postings": 5.6,
   "avg_age_days": 60.1,
+  "snapshot_date": "2026-12-16"
+ },
+ {
+  "skill": "s4hana",
+  "skill_category": "finance_system",
+  "n_postings": 12,
+  "pct_postings": 5.6,
+  "avg_age_days": 101.4,
   "snapshot_date": "2026-12-16"
  },
  {
   "skill": "sapfico",
   "skill_category": "finance_system",
   "n_postings": 10,
-  "pct_postings": 4.5,
+  "pct_postings": 4.7,
   "avg_age_days": 53.4,
   "snapshot_date": "2026-12-16"
  },
@@ -123,7 +123,7 @@
   "skill": "lucanet",
   "skill_category": "finance_system",
   "n_postings": 8,
-  "pct_postings": 3.6,
+  "pct_postings": 3.7,
   "avg_age_days": 22.4,
   "snapshot_date": "2026-12-16"
  },
@@ -131,7 +131,7 @@
   "skill": "d365",
   "skill_category": "finance_system",
   "n_postings": 6,
-  "pct_postings": 2.7,
+  "pct_postings": 2.8,
   "avg_age_days": 23.5,
   "snapshot_date": "2026-12-16"
  },
@@ -139,7 +139,7 @@
   "skill": "r_lang",
   "skill_category": "language",
   "n_postings": 6,
-  "pct_postings": 2.7,
+  "pct_postings": 2.8,
   "avg_age_days": 61.2,
   "snapshot_date": "2026-12-16"
  },
@@ -147,7 +147,7 @@
   "skill": "vba",
   "skill_category": "language",
   "n_postings": 6,
-  "pct_postings": 2.7,
+  "pct_postings": 2.8,
   "avg_age_days": 48.7,
   "snapshot_date": "2026-12-16"
  },
@@ -163,7 +163,7 @@
   "skill": "supply_chain",
   "skill_category": "finance_practice",
   "n_postings": 4,
-  "pct_postings": 1.8,
+  "pct_postings": 1.9,
   "avg_age_days": 35.8,
   "snapshot_date": "2026-12-16"
  },

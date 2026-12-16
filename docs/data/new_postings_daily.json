@@ -950,5 +950,12 @@
   "role_family": "strategy & analysis",
   "seniority": "mid",
   "n": 1
+ },
+ {
+  "created_date": "2026-12-16",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 3
  }
 ]

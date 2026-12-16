@@ -26,16 +26,16 @@
  {
   "company": "PerZukunft Arbeitsvermittlung GmbH & Co. KG",
   "is_agency": true,
-  "n_postings": 33,
-  "avg_age_days": 10.2,
-  "oldest_days": 27,
+  "n_postings": 32,
+  "avg_age_days": 8.8,
+  "oldest_days": 23,
   "pct_over_60d": 0.0
  },
  {
   "company": "DIS AG Germany",
   "is_agency": true,
-  "n_postings": 28,
-  "avg_age_days": 1,
+  "n_postings": 25,
+  "avg_age_days": 1.0,
   "oldest_days": 1,
   "pct_over_60d": 0.0
  },
