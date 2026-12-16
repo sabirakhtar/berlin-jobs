@@ -508,7 +508,7 @@
   "country": "be",
   "role_family": "controlling",
   "seniority": "senior",
-  "n": 2
+  "n": 3
  },
  {
   "created_date": "2026-11-19",
@@ -914,6 +914,41 @@
   "country": "be",
   "role_family": "controlling",
   "seniority": "mid",
+  "n": 17
+ },
+ {
+  "created_date": "2026-12-15",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "senior",
+  "n": 7
+ },
+ {
+  "created_date": "2026-12-15",
+  "country": "be",
+  "role_family": "fp&a",
+  "seniority": "mid",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-15",
+  "country": "rm",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 17
+ },
+ {
+  "created_date": "2026-12-15",
+  "country": "rm",
+  "role_family": "controlling",
+  "seniority": "senior",
   "n": 2
+ },
+ {
+  "created_date": "2026-12-15",
+  "country": "rm",
+  "role_family": "strategy & analysis",
+  "seniority": "mid",
+  "n": 1
  }
 ]
