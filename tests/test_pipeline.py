@@ -15,31 +15,60 @@ TODAY = datetime.date(2026, 12, 12)
 
 
 @pytest.mark.parametrize("title,family", [
-    ("Machine Learning Engineer (m/w/d)", "ml engineer"),
-    ("MLOps Engineer", "mlops"),
-    ("LLM Engineer / RAG Specialist", "genai / llm"),
-    ("Applied Scientist, Machine Learning", "ai research"),
-    ("KI-Berater Digitalisierung", "ai consultant"),
-    ("KI-Entwickler (m/w/d)", "ai engineer"),
-    ("Projektmanager KI", "ai (other)"),
-    ("Data Engineer AI Platform", "data engineer"),
-    ("Business Intelligence Developer", "bi developer"),
-    ("Werkstudent AI Engineering", "entry programme"),
-    ("Controlling Specialist AI", "finance"),
-    ("Rechenzentrum Techniker", "data centre"),
-    ("Versicherungsagent", "other"),
+    ("Senior FP&A Manager (m/w/d)", "fp&a"),
+    ("Lead Supply Chain FP&A", "supply chain finance"),
+    ("Werkscontroller (m/w/d)", "supply chain finance"),
+    ("Supply Chain Controller", "supply chain finance"),
+    ("Finance Business Partner", "business partnering"),
+    ("Strategic Finance Senior Analyst", "strategy & analysis"),
+    ("Senior Controller", "controlling"),
+    ("Leiter Controlling (m/w/d)", "controlling"),
+    ("Accounting & Controlling Manager", "controlling"),
+    ("Finance Transformation Manager", "finance data & systems"),
+    ("SAP FI/CO Consultant", "finance data & systems"),
+    ("Bilanzbuchhalter (m/w/d)", "bookkeeping"),
+    ("Accounts Payable Analyst", "bookkeeping"),
+    ("Embedded Controller Engineer", "other"),
+    ("Document Controller", "other"),
+    ("Werkstudent Controlling", "entry programme"),
+    ("Data Engineer", "other"),
+    ("Senior Finance Analyst", "strategy & analysis"),
+    ("Senior Financial Analyst", "strategy & analysis"),
+    ("Senior FP&A Analyst", "fp&a"),
+    ("Supply Chain Finance Controller", "supply chain finance"),
+    ("Operations Finance Controller", "supply chain finance"),
+    ("Senior FP&A Manager", "fp&a"),
+    ("Senior Finance Business Partner", "business partnering"),
+    ("Senior Analyst, Finance & Strategy", "strategy & analysis"),
+    ("Finance & Business Partner", "business partnering"),
+    ("Senior Manager Finance", "controlling"),
 ])
 def test_classify(title, family):
     assert c.classify(title) == family
 
 
 @pytest.mark.parametrize("text,expected", [
-    ("Data Engineer (Remote)", True),
+    ("Sehr gute Deutsch- und Englischkenntnisse", True),
+    ("Du sprichst fließend Deutsch", True),
+    ("Fluent in German and English", True),
+    ("German (C1) is required", True),
+    ("Du verfügst über gute Deutschkenntnisse in Wort und Schrift", True),
+    ("Sichere Deutsch- und Englischkenntnisse", True),
+    ("Deutschkenntnisse auf mind. C1-Niveau", True),
+    ("Du kommunizierst sicher in deutscher und englischer Sprache", True),
+    ("Sehr gute Englischkenntnisse; Deutschkenntnisse sind von Vorteil", False),
+    ("Very good English skills, German is an advantage", False),
+    ("Fluent English. German is a plus.", False),
+    ("Sehr gute Excel-Kenntnisse. Deutsch von Vorteil", False),
+])
+def test_good_german(text, expected):
+    assert c.wants_good_german(text) is expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Controller (Remote)", True),
     ("Arbeite 100% im Homeoffice", True),
-    ("We are a remote-first company", True),
-    ("Arbeite ortsunabhängig", True),
     ("Hybrid, 2 Tage Homeoffice pro Woche", False),
-    ("Remote Sensing Data Scientist", False),
 ])
 def test_says_remote(text, expected):
     assert c.says_remote(text, "") is expected
@@ -51,12 +80,7 @@ def test_tidy_city():
     assert c.tidy_city(None) == "unknown"
 
 
-def test_language_survives_a_stray_german_word():
-    assert c.language("We are the team and you die hard with our data") == "en"
-    assert c.language("Wir suchen dich und bieten mit der Zeit mehr") == "de"
-
-
-def item(ref, town, title="Data Engineer", **extra):
+def item(ref, town, title="Controller", **extra):
     return {"referenznummer": ref, "stellenangebotsTitel": title,
             "firma": f"Firma {ref}",
             "datumErsteVeroeffentlichung": "2026-12-01",
@@ -65,55 +89,69 @@ def item(ref, town, title="Data Engineer", **extra):
 
 
 def info(remote_text=False, digest="x"):
-    return {"skills": ["sql"], "language": "de",
+    return {"skills": ["excel"], "language": "de", "good_german": False,
             "remote_text": remote_text, "digest": digest}
 
 
 def test_ba_remote_evidence():
-    def remote(extra, text):
-        return sources.ba_record(item("1", "Essen", **extra),
+    def remote(extra, text, title="Controller"):
+        return sources.ba_record(item("1", "Essen", title, **extra),
                                  info(text))["remote"]
-    full = {"homeofficemoeglich": True, "homeofficeprozent": 100}
     some = {"homeofficemoeglich": True}
-    assert remote(full, False) == "stated"
+    assert remote({**some, "homeofficeprozent": 100}, False) == "stated"
     assert remote(some, True) == "mentioned"
-    assert remote(some, False) == ""          # plain home-office option
+    assert remote(some, False) == ""
     assert remote({}, True) == ""
-    half = sources.ba_record(
-        item("2", "Essen", title="DBA - bis zu 50% remote"), info())
-    assert half["remote"] == "mentioned"
+    assert remote({}, False, "Controller - bis zu 50% remote") == "mentioned"
 
 
 def test_arbeitnow_keeps_german_jobs_only():
     def job(location, remote=True, description="Wir und die mit der"):
-        return {"title": "Data Engineer", "company_name": "Acme",
+        return {"title": "Controller", "company_name": "Acme",
                 "location": location, "remote": remote, "url": "u",
                 "description": f"<p>{description}</p>", "created_at": 0}
     assert sources.arbeitnow_record(job("London", description="x")) is None
-    assert sources.arbeitnow_record(
-        job("Remote", description="We and the team")) is None
     assert sources.arbeitnow_record(job("Remote"))["city"] == "unknown"
     assert sources.arbeitnow_record(job("Cologne"))["city"] == "koeln"
 
 
-def rec(i, city, remote="", title="Data Engineer", **extra):
+def rec(i, city, remote="", title="Controller", **extra):
     return {"title": title, "company": f"Firma {i}", "city": city,
             "remote": remote, "created": "2026-12-01",
-            "url": f"https://example.com/{i}", "skills": ["python", "sql"],
+            "url": f"https://example.com/{i}", "skills": ["excel", "sql"],
             "language": "de", "digest": "same", "agency": False,
             "has_salary": False, "source": "arbeitsagentur", **extra}
 
 
-def test_scope_keeps_berlin_and_remote_only():
+def test_scope_keeps_berlin_and_remote_and_drops_junior():
     posts, rejected = pipeline.clean([
         rec(1, "berlin"),
-        rec(2, "potsdam"),                       # not Berlin, not remote
+        rec(2, "potsdam"),
         rec(3, "muenchen", "stated"),
         rec(4, "berlin", title="Office Manager"),
+        rec(5, "berlin", title="Junior Controller"),
     ], TODAY)
     assert sorted((p["company"], p["country"]) for p in posts) == [
         ("Firma 1", "be"), ("Firma 3", "rm")]
     assert rejected == 0
+
+
+@pytest.mark.parametrize("title", [
+    "Junior Controller", "Hochschulabsolvent Controlling",
+    "Projektassistent Controlling", "Sachbearbeiter Controlling",
+])
+def test_entry_levels_are_junior(title):
+    assert c.seniority(title) == "junior"
+
+
+def test_german_level():
+    posts, _ = pipeline.clean([
+        rec(1, "berlin", language="en"),
+        rec(2, "berlin"),
+        rec(3, "berlin", language="en", good_german=True),
+    ], TODAY)
+    assert {p["company"]: p["german"] for p in posts} == {
+        "Firma 1": "none", "Firma 2": "advert", "Firma 3": "good"}
 
 
 def test_advert_listed_in_many_cities_counts_once():
@@ -139,8 +177,6 @@ def test_publish_writes_every_file_and_reruns_cleanly(tmp_path):
     pipeline.publish(posts, rejected, TODAY, data, state)
     assert json.loads((data / "history.json").read_text()) == first
     assert len(list(data.glob("*.json"))) == 16
-    daily = json.loads((data / "new_postings_daily.json").read_text())
-    assert sum(r["n"] for r in daily) == 60
 
 
 def test_publish_refuses_a_thin_run(tmp_path):

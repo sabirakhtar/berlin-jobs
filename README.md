@@ -1,6 +1,6 @@
-# Berlin + Remote Germany data job tracker
+# Berlin + Remote Germany finance job tracker
 
-A daily snapshot of AI and data job postings that are listed in **Berlin** or
+A daily snapshot of FP&A and controlling job postings listed in **Berlin** or
 that mention **remote** work elsewhere in Germany.
 
 Based on [chrisinho8/dach-data-job-market](https://github.com/chrisinho8/dach-data-job-market)
@@ -17,12 +17,12 @@ Based on [chrisinho8/dach-data-job-market](https://github.com/chrisinho8/dach-da
 
 `src/pipeline.py` classifies the titles, merges duplicates, keeps Berlin and
 remote postings and writes `docs/data/*.json`. Descriptions are analysed for
-skills and not stored. `.github/workflows/daily.yml` runs this every morning and
+skills and German level, and not stored. `.github/workflows/daily.yml` runs this every morning and
 deploys `docs/` to a Cloudflare Worker.
 
 ## Privacy
 
-Keep this repository private. Never commit a CV or profile export.
+Never commit a CV, profile export, name, email address or secret to this repository.
 
 The site is protected by Cloudflare Access, configured in the Cloudflare
 dashboard (Workers & Pages > berlin-data-jobs > Access, **All traffic**, one

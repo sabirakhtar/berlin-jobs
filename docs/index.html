@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berlin &amp; Remote Germany · Data Job Tracker</title>
+<title>Berlin &amp; Remote Germany · Finance Job Tracker</title>
 <meta name="description"
-      content="Daily tracker of AI and data job postings in Berlin and remote roles in Germany.">
+      content="Daily tracker of finance job postings in Berlin and remote roles in Germany.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="stylesheet" href="style.css?v=38">
 <style>
@@ -523,7 +523,7 @@
 
 <nav class="topnav">
   <div class="wrap navwrap">
-    <a class="brand" href="#overview">Berlin + Remote data jobs</a>
+    <a class="brand" href="#overview">Berlin + Remote finance jobs</a>
     <div class="navlinks">
       <a href="#geo">Map</a>
       <a href="#postings-section">Postings</a>
@@ -538,11 +538,11 @@
 <header>
   <div class="wrap">
     <div class="titlerow">
-      <h1>AI/data jobs in Berlin and remote across Germany</h1>
+      <h1>Finance jobs in Berlin and remote across Germany</h1>
     </div>
     <p class="sub">
       Once a day a GitHub Actions job pulls postings from the Bundesagentur
-      f&uuml;r Arbeit and Arbeitnow, keeps the data and AI roles that are listed in Berlin or
+      f&uuml;r Arbeit and Arbeitnow, keeps the FP&amp;A and controlling roles that are listed in Berlin or
       that mention remote work, and rebuilds this page.
     </p>
   </div>
@@ -676,6 +676,11 @@
       <select id="pctry" aria-label="Filter by scope"></select>
       <select id="pcity" aria-label="Filter by city"></select>
       <select id="psen"  aria-label="Filter by seniority"></select>
+      <select id="pger" aria-label="Filter by German level">
+        <option value="basic">Hide jobs asking for good German</option>
+        <option value="none">English adverts only</option>
+        <option value="">Any German level</option>
+      </select>
       <select id="psort" aria-label="Sort postings">
         <option value="new">Newest first</option>
         <option value="old">Oldest first</option>
@@ -928,7 +933,7 @@
           skill (top 8)</p>
         <div class="hb" id="rp-skills"></div>
         <ul class="leg-inline sm">
-          <li><i style="background:#E56743"></i>GenAI</li>
+          <li><i style="background:#E56743"></i>Finance practice</li>
           <li><i style="background:#5C87A8"></i>Other</li>
           <li><b class="tk"></b>All postings</li>
         </ul>
@@ -990,8 +995,9 @@
       <li><strong>Remote is inferred.</strong> <em>remote</em> means the title, a 100% home-office share or Arbeitnow's remote flag says so. <em>remote?</em> means the advert allows home office and its text mentions remote, which can include hybrid jobs.</li>
       <li><strong>Two sources are not the whole market.</strong> Jobs on neither board are missing. The Bundesagentur interface is unofficial and can change.</li>
       <li><strong>The posting date is the board's,</strong> which may differ from the day the employer first advertised.</li>
-      <li><strong>Roles are classified from the job title</strong> with keyword rules. Titles that say only "AI" or "KI" are dropped, so AI counts are a floor.</li>
-      <li><strong>Entry programmes are excluded</strong> (Ausbildung, duales Studium, Werkstudent, Praktikum, Trainee), as are finance and data-centre roles.</li>
+      <li><strong>Roles are classified from the job title</strong> with keyword rules. Bookkeeping, tax, audit and junior roles are left out.</li>
+      <li><strong>The German level is a guess</strong> from the advert's wording. Check the advert itself.</li>
+      <li><strong>Entry programmes are excluded</strong> (Ausbildung, Werkstudent, Praktikum, Trainee).</li>
       <li><strong>Skills are mention rates.</strong> A tool named in an advert is not necessarily required.</li>
       <li><strong>A posting is not necessarily still open.</strong> It was live at the last refresh (<span id="cav_updated">see the top of the page</span>).</li>
     </ul>
@@ -1021,7 +1027,7 @@
 
 <div id="maptip" role="tooltip"></div>
 
-<script src="app.js?v=38"></script>
+<script src="app.js?v=41"></script>
 
 
 
