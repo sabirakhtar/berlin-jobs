@@ -957,5 +957,26 @@
   "role_family": "controlling",
   "seniority": "mid",
   "n": 3
+ },
+ {
+  "created_date": "2026-12-17",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-17",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "senior",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-17",
+  "country": "be",
+  "role_family": "supply chain finance",
+  "seniority": "mid",
+  "n": 1
  }
 ]
