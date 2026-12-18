@@ -168,6 +168,13 @@
   "n": 1
  },
  {
+  "created_date": "2026-08-01",
+  "country": "be",
+  "role_family": "strategy & analysis",
+  "seniority": "senior",
+  "n": 1
+ },
+ {
   "created_date": "2026-08-04",
   "country": "rm",
   "role_family": "controlling",
@@ -509,6 +516,13 @@
   "role_family": "controlling",
   "seniority": "senior",
   "n": 3
+ },
+ {
+  "created_date": "2026-11-19",
+  "country": "be",
+  "role_family": "supply chain finance",
+  "seniority": "mid",
+  "n": 1
  },
  {
   "created_date": "2026-11-19",
@@ -963,14 +977,14 @@
   "country": "be",
   "role_family": "controlling",
   "seniority": "mid",
-  "n": 1
+  "n": 3
  },
  {
   "created_date": "2026-12-17",
   "country": "be",
   "role_family": "controlling",
   "seniority": "senior",
-  "n": 1
+  "n": 2
  },
  {
   "created_date": "2026-12-17",
@@ -978,5 +992,33 @@
   "role_family": "supply chain finance",
   "seniority": "mid",
   "n": 1
+ },
+ {
+  "created_date": "2026-12-17",
+  "country": "rm",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-18",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "senior",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-18",
+  "country": "be",
+  "role_family": "fp&a",
+  "seniority": "senior",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-18",
+  "country": "rm",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 2
  }
 ]
