@@ -3,17 +3,17 @@
   "country": "be",
   "city": "berlin",
   "role_family": "controlling",
-  "n_postings": 126,
-  "avg_age_days": 37.4,
-  "pct_english": 4.0,
-  "pct_agency": 57.9
+  "n_postings": 123,
+  "avg_age_days": 37.5,
+  "pct_english": 4.1,
+  "pct_agency": 57.7
  },
  {
   "country": "be",
   "city": "berlin",
   "role_family": "supply chain finance",
   "n_postings": 14,
-  "avg_age_days": 30.3,
+  "avg_age_days": 31.3,
   "pct_english": 0.0,
   "pct_agency": 78.6
  },
@@ -22,7 +22,7 @@
   "city": "berlin",
   "role_family": "finance data & systems",
   "n_postings": 14,
-  "avg_age_days": 56.7,
+  "avg_age_days": 57.7,
   "pct_english": 0.0,
   "pct_agency": 7.1
  },
@@ -30,17 +30,17 @@
   "country": "be",
   "city": "berlin",
   "role_family": "fp&a",
-  "n_postings": 5,
-  "avg_age_days": 19.8,
-  "pct_english": 40.0,
+  "n_postings": 4,
+  "avg_age_days": 24.2,
+  "pct_english": 25.0,
   "pct_agency": 0.0
  },
  {
   "country": "rm",
   "city": "frankfurt",
   "role_family": "controlling",
-  "n_postings": 4,
-  "avg_age_days": 1.8,
+  "n_postings": 3,
+  "avg_age_days": 2.3,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -49,7 +49,7 @@
   "city": "mannheim",
   "role_family": "controlling",
   "n_postings": 3,
-  "avg_age_days": 3,
+  "avg_age_days": 4,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -58,7 +58,7 @@
   "city": "ludwigshafen am rhein",
   "role_family": "controlling",
   "n_postings": 3,
-  "avg_age_days": 3,
+  "avg_age_days": 4,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -67,7 +67,7 @@
   "city": "berlin",
   "role_family": "business partnering",
   "n_postings": 3,
-  "avg_age_days": 39.7,
+  "avg_age_days": 40.7,
   "pct_english": 33.3,
   "pct_agency": 33.3
  },
@@ -76,7 +76,7 @@
   "city": "goettingen",
   "role_family": "controlling",
   "n_postings": 3,
-  "avg_age_days": 83.7,
+  "avg_age_days": 84.7,
   "pct_english": 0.0,
   "pct_agency": 33.3
  },
@@ -85,7 +85,7 @@
   "city": "essen",
   "role_family": "controlling",
   "n_postings": 2,
-  "avg_age_days": 18.5,
+  "avg_age_days": 19.5,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -94,16 +94,7 @@
   "city": "dortmund",
   "role_family": "controlling",
   "n_postings": 2,
-  "avg_age_days": 117.5,
-  "pct_english": 0.0,
-  "pct_agency": 100.0
- },
- {
-  "country": "rm",
-  "city": "karlsruhe",
-  "role_family": "controlling",
-  "n_postings": 2,
-  "avg_age_days": 23,
+  "avg_age_days": 118.5,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -112,7 +103,7 @@
   "city": "neuss",
   "role_family": "controlling",
   "n_postings": 2,
-  "avg_age_days": 69,
+  "avg_age_days": 70,
   "pct_english": 0.0,
   "pct_agency": 50.0
  },
@@ -121,7 +112,7 @@
   "city": "aachen",
   "role_family": "controlling",
   "n_postings": 2,
-  "avg_age_days": 52,
+  "avg_age_days": 53,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -130,7 +121,7 @@
   "city": "berlin",
   "role_family": "strategy & analysis",
   "n_postings": 2,
-  "avg_age_days": 159,
+  "avg_age_days": 160,
   "pct_english": 0.0,
   "pct_agency": 50.0
  },
@@ -139,7 +130,7 @@
   "city": "stralsund",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 0,
+  "avg_age_days": 1,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -148,7 +139,7 @@
   "city": "worms",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 3,
+  "avg_age_days": 4,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -157,7 +148,7 @@
   "city": "homburg",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 3,
+  "avg_age_days": 4,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -166,7 +157,7 @@
   "city": "tettnang",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 3,
+  "avg_age_days": 4,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -175,7 +166,7 @@
   "city": "frankfurt",
   "role_family": "strategy & analysis",
   "n_postings": 1,
-  "avg_age_days": 3,
+  "avg_age_days": 4,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -184,7 +175,7 @@
   "city": "hockenheim",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 3,
+  "avg_age_days": 4,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -193,7 +184,7 @@
   "city": "erfurt",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 4,
+  "avg_age_days": 5,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -202,7 +193,7 @@
   "city": "ratingen",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 7,
+  "avg_age_days": 8,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -211,7 +202,7 @@
   "city": "langenfeld",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 11,
+  "avg_age_days": 12,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -220,7 +211,7 @@
   "city": "andernach",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 11,
+  "avg_age_days": 12,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -229,7 +220,7 @@
   "city": "muelheim",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 15,
+  "avg_age_days": 16,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -238,7 +229,7 @@
   "city": "stuttgart",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 21,
+  "avg_age_days": 22,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -247,16 +238,25 @@
   "city": "wittorf",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 22,
+  "avg_age_days": 23,
   "pct_english": 0.0,
   "pct_agency": 0.0
+ },
+ {
+  "country": "rm",
+  "city": "karlsruhe",
+  "role_family": "controlling",
+  "n_postings": 1,
+  "avg_age_days": 24,
+  "pct_english": 0.0,
+  "pct_agency": 100.0
  },
  {
   "country": "rm",
   "city": "zarrentin am schaalsee",
   "role_family": "supply chain finance",
   "n_postings": 1,
-  "avg_age_days": 31,
+  "avg_age_days": 32,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -265,7 +265,7 @@
   "city": "hamburg",
   "role_family": "fp&a",
   "n_postings": 1,
-  "avg_age_days": 49,
+  "avg_age_days": 50,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -274,7 +274,7 @@
   "city": "hamburg",
   "role_family": "business partnering",
   "n_postings": 1,
-  "avg_age_days": 49,
+  "avg_age_days": 50,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -283,7 +283,7 @@
   "city": "saarbruecken",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 136,
+  "avg_age_days": 137,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -292,7 +292,7 @@
   "city": "karlsdorf-neuthard",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 147,
+  "avg_age_days": 148,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -301,7 +301,7 @@
   "city": "witten",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 155,
+  "avg_age_days": 156,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -310,7 +310,7 @@
   "city": "herne",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 197,
+  "avg_age_days": 198,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -319,7 +319,7 @@
   "city": "ellwangen",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 200,
+  "avg_age_days": 201,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -328,7 +328,7 @@
   "city": "marl",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 231,
+  "avg_age_days": 232,
   "pct_english": 0.0,
   "pct_agency": 100.0
  },
@@ -337,7 +337,7 @@
   "city": "moringen",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 270,
+  "avg_age_days": 271,
   "pct_english": 0.0,
   "pct_agency": 0.0
  },
@@ -346,7 +346,7 @@
   "city": "bocholt",
   "role_family": "controlling",
   "n_postings": 1,
-  "avg_age_days": 302,
+  "avg_age_days": 303,
   "pct_english": 0.0,
   "pct_agency": 0.0
  }
