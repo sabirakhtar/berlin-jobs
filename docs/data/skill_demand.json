@@ -3,256 +3,256 @@
   "skill": "forecasting",
   "skill_category": "finance_practice",
   "n_postings": 100,
-  "pct_postings": 48.8,
-  "avg_age_days": 45.3,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 49.3,
+  "avg_age_days": 46.0,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "excel",
   "skill_category": "bi",
-  "n_postings": 97,
-  "pct_postings": 47.3,
-  "avg_age_days": 43.8,
-  "snapshot_date": "2026-12-19"
+  "n_postings": 94,
+  "pct_postings": 46.3,
+  "avg_age_days": 44.6,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "sap",
   "skill_category": "enterprise",
-  "n_postings": 73,
-  "pct_postings": 35.6,
-  "avg_age_days": 60.2,
-  "snapshot_date": "2026-12-19"
+  "n_postings": 72,
+  "pct_postings": 35.5,
+  "avg_age_days": 61.6,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "variance",
   "skill_category": "finance_practice",
-  "n_postings": 69,
-  "pct_postings": 33.7,
-  "avg_age_days": 49.8,
-  "snapshot_date": "2026-12-19"
+  "n_postings": 68,
+  "pct_postings": 33.5,
+  "avg_age_days": 51.1,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "budgeting",
   "skill_category": "finance_practice",
   "n_postings": 61,
-  "pct_postings": 29.8,
-  "avg_age_days": 43.2,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 30.0,
+  "avg_age_days": 44.2,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "powerbi",
   "skill_category": "bi",
   "n_postings": 24,
-  "pct_postings": 11.7,
-  "avg_age_days": 69.7,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 11.8,
+  "avg_age_days": 70.7,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "hgb",
   "skill_category": "finance_practice",
   "n_postings": 22,
-  "pct_postings": 10.7,
-  "avg_age_days": 58.8,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 10.8,
+  "avg_age_days": 59.8,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "business_partnering",
   "skill_category": "finance_practice",
   "n_postings": 20,
-  "pct_postings": 9.8,
-  "avg_age_days": 34.8,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 9.9,
+  "avg_age_days": 35.8,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "ifrs",
   "skill_category": "finance_practice",
   "n_postings": 17,
-  "pct_postings": 8.3,
-  "avg_age_days": 73.3,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 8.4,
+  "avg_age_days": 74.3,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "datev",
   "skill_category": "finance_system",
   "n_postings": 14,
-  "pct_postings": 6.8,
-  "avg_age_days": 47.4,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 6.9,
+  "avg_age_days": 48.4,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "s4hana",
   "skill_category": "finance_system",
   "n_postings": 14,
-  "pct_postings": 6.8,
-  "avg_age_days": 89.6,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 6.9,
+  "avg_age_days": 90.6,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "month_end",
   "skill_category": "finance_practice",
   "n_postings": 13,
-  "pct_postings": 6.3,
-  "avg_age_days": 29.7,
-  "snapshot_date": "2026-12-19"
- },
- {
-  "skill": "sql",
-  "skill_category": "language",
-  "n_postings": 12,
-  "pct_postings": 5.9,
-  "avg_age_days": 68.5,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 6.4,
+  "avg_age_days": 30.7,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "cost_accounting",
   "skill_category": "finance_practice",
   "n_postings": 11,
   "pct_postings": 5.4,
-  "avg_age_days": 66.2,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 67.2,
+  "snapshot_date": "2026-12-20"
+ },
+ {
+  "skill": "sql",
+  "skill_category": "language",
+  "n_postings": 11,
+  "pct_postings": 5.4,
+  "avg_age_days": 73,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "sapfico",
   "skill_category": "finance_system",
   "n_postings": 10,
   "pct_postings": 4.9,
-  "avg_age_days": 56.4,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 57.4,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "lucanet",
   "skill_category": "finance_system",
   "n_postings": 8,
   "pct_postings": 3.9,
-  "avg_age_days": 25.4,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 26.4,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "epm_tools",
   "skill_category": "finance_system",
   "n_postings": 6,
-  "pct_postings": 2.9,
-  "avg_age_days": 16.7,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 3.0,
+  "avg_age_days": 17.7,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "r_lang",
   "skill_category": "language",
   "n_postings": 6,
-  "pct_postings": 2.9,
-  "avg_age_days": 64.2,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 3.0,
+  "avg_age_days": 65.2,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "d365",
   "skill_category": "finance_system",
   "n_postings": 5,
-  "pct_postings": 2.4,
-  "avg_age_days": 10.6,
-  "snapshot_date": "2026-12-19"
- },
- {
-  "skill": "vba",
-  "skill_category": "language",
-  "n_postings": 5,
-  "pct_postings": 2.4,
-  "avg_age_days": 55.6,
-  "snapshot_date": "2026-12-19"
+  "pct_postings": 2.5,
+  "avg_age_days": 11.6,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "oracle",
   "skill_category": "database",
   "n_postings": 4,
   "pct_postings": 2.0,
-  "avg_age_days": 11.8,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 12.8,
+  "snapshot_date": "2026-12-20"
+ },
+ {
+  "skill": "vba",
+  "skill_category": "language",
+  "n_postings": 4,
+  "pct_postings": 2.0,
+  "avg_age_days": 63,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "etl",
   "skill_category": "practice",
   "n_postings": 3,
   "pct_postings": 1.5,
-  "avg_age_days": 85,
-  "snapshot_date": "2026-12-19"
- },
- {
-  "skill": "python",
-  "skill_category": "language",
-  "n_postings": 3,
-  "pct_postings": 1.5,
-  "avg_age_days": 82,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 86,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "supply_chain",
   "skill_category": "finance_practice",
   "n_postings": 3,
   "pct_postings": 1.5,
-  "avg_age_days": 25.3,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 26.3,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "llm",
   "skill_category": "ml",
   "n_postings": 2,
   "pct_postings": 1.0,
-  "avg_age_days": 102.5,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 103.5,
+  "snapshot_date": "2026-12-20"
+ },
+ {
+  "skill": "python",
+  "skill_category": "language",
+  "n_postings": 2,
+  "pct_postings": 1.0,
+  "avg_age_days": 109,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "qlik",
   "skill_category": "bi",
   "n_postings": 2,
   "pct_postings": 1.0,
-  "avg_age_days": 21.5,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 22.5,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "databricks",
   "skill_category": "platform",
   "n_postings": 1,
   "pct_postings": 0.5,
-  "avg_age_days": 193,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 194,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "datawarehouse",
   "skill_category": "practice",
   "n_postings": 1,
   "pct_postings": 0.5,
-  "avg_age_days": 100,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 101,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "gcp",
   "skill_category": "cloud",
   "n_postings": 1,
   "pct_postings": 0.5,
-  "avg_age_days": 47,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 48,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "php",
   "skill_category": "language",
   "n_postings": 1,
   "pct_postings": 0.5,
-  "avg_age_days": 303,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 304,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "snowflake",
   "skill_category": "warehouse",
   "n_postings": 1,
   "pct_postings": 0.5,
-  "avg_age_days": 193,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 194,
+  "snapshot_date": "2026-12-20"
  },
  {
   "skill": "tableau",
   "skill_category": "bi",
   "n_postings": 1,
   "pct_postings": 0.5,
-  "avg_age_days": 4,
-  "snapshot_date": "2026-12-19"
+  "avg_age_days": 5,
+  "snapshot_date": "2026-12-20"
  }
 ]
