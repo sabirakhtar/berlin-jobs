@@ -1103,7 +1103,7 @@
   "country": "be",
   "role_family": "finance data & systems",
   "seniority": "senior",
-  "n": 1
+  "n": 2
  },
  {
   "created_date": "2026-12-23",
@@ -1117,6 +1117,13 @@
   "country": "rm",
   "role_family": "controlling",
   "seniority": "mid",
-  "n": 1
+  "n": 2
+ },
+ {
+  "created_date": "2026-12-24",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 3
  }
 ]

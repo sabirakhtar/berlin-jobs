@@ -2944,5 +2944,299 @@
   "metric": "ai_share_of_market",
   "dimension": "all",
   "value": 0.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "live_postings",
+  "dimension": "all",
+  "value": 204.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "avg_age_days",
+  "dimension": "all",
+  "value": 43.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "pct_over_60d",
+  "dimension": "all",
+  "value": 20.6
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "forecasting",
+  "value": 45.6
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "excel",
+  "value": 42.6
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "sap",
+  "value": 36.3
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "variance",
+  "value": 32.8
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "budgeting",
+  "value": 27.9
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "hgb",
+  "value": 11.3
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "powerbi",
+  "value": 9.8
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "s4hana",
+  "value": 8.8
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "business_partnering",
+  "value": 8.3
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "ifrs",
+  "value": 7.8
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "datev",
+  "value": 6.4
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "month_end",
+  "value": 5.9
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "cost_accounting",
+  "value": 5.4
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "sql",
+  "value": 4.4
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "lucanet",
+  "value": 3.9
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "sapfico",
+  "value": 3.9
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "r_lang",
+  "value": 3.4
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "d365",
+  "value": 2.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "epm_tools",
+  "value": 2.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "supply_chain",
+  "value": 2.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "vba",
+  "value": 2.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "etl",
+  "value": 1.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "llm",
+  "value": 1.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "oracle",
+  "value": 1.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "python",
+  "value": 1.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "qlik",
+  "value": 1.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "tableau",
+  "value": 1.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "databricks",
+  "value": 0.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "datawarehouse",
+  "value": 0.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "gcp",
+  "value": 0.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "php",
+  "value": 0.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "snowflake",
+  "value": 0.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "skill_pct",
+  "dimension": "spark",
+  "value": 0.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_count",
+  "dimension": "controlling",
+  "value": 164.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_avg_age_days",
+  "dimension": "controlling",
+  "value": 43.1
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_count",
+  "dimension": "supply chain finance",
+  "value": 14.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_avg_age_days",
+  "dimension": "supply chain finance",
+  "value": 35.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_count",
+  "dimension": "finance data & systems",
+  "value": 15.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_avg_age_days",
+  "dimension": "finance data & systems",
+  "value": 33.7
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_count",
+  "dimension": "fp&a",
+  "value": 4.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_avg_age_days",
+  "dimension": "fp&a",
+  "value": 41.5
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_count",
+  "dimension": "business partnering",
+  "value": 4.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_avg_age_days",
+  "dimension": "business partnering",
+  "value": 48.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_count",
+  "dimension": "strategy & analysis",
+  "value": 3.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "role_avg_age_days",
+  "dimension": "strategy & analysis",
+  "value": 113.0
+ },
+ {
+  "snapshot_date": "2026-12-24",
+  "metric": "ai_share_of_market",
+  "dimension": "all",
+  "value": 0.0
  }
 ]
