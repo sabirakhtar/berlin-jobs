@@ -4,209 +4,209 @@
   "skill": "forecasting",
   "skill_category": "finance_practice",
   "n_postings": 80,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 48.8,
-  "avg_age_days": 40.5
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 49.1,
+  "avg_age_days": 40.3
  },
  {
   "role_family": "controlling",
   "skill": "excel",
   "skill_category": "bi",
   "n_postings": 79,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 48.2,
-  "avg_age_days": 46.9
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 48.5,
+  "avg_age_days": 47.6
  },
  {
   "role_family": "controlling",
   "skill": "variance",
   "skill_category": "finance_practice",
-  "n_postings": 63,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 38.4,
-  "avg_age_days": 52.4
+  "n_postings": 64,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 39.3,
+  "avg_age_days": 51.1
  },
  {
   "role_family": "controlling",
   "skill": "sap",
   "skill_category": "enterprise",
-  "n_postings": 58,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 35.4,
-  "avg_age_days": 58.9
+  "n_postings": 56,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 34.4,
+  "avg_age_days": 60.2
  },
  {
   "role_family": "controlling",
   "skill": "budgeting",
   "skill_category": "finance_practice",
-  "n_postings": 52,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 31.7,
-  "avg_age_days": 47.1
+  "n_postings": 54,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 33.1,
+  "avg_age_days": 46.3
  },
  {
   "role_family": "controlling",
   "skill": "hgb",
   "skill_category": "finance_practice",
   "n_postings": 20,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 12.2,
-  "avg_age_days": 47.8
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 12.3,
+  "avg_age_days": 47.2
  },
  {
   "role_family": "controlling",
   "skill": "powerbi",
   "skill_category": "bi",
   "n_postings": 18,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
   "pct_role_postings": 11.0,
-  "avg_age_days": 63.8
+  "avg_age_days": 64.8
  },
  {
   "role_family": "controlling",
   "skill": "ifrs",
   "skill_category": "finance_practice",
   "n_postings": 13,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 7.9,
-  "avg_age_days": 61.2
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 8.0,
+  "avg_age_days": 61.5
  },
  {
   "role_family": "controlling",
   "skill": "business_partnering",
   "skill_category": "finance_practice",
   "n_postings": 12,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 7.3,
-  "avg_age_days": 30.4
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 7.4,
+  "avg_age_days": 31.4
  },
  {
   "role_family": "controlling",
   "skill": "datev",
   "skill_category": "finance_system",
   "n_postings": 10,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
   "pct_role_postings": 6.1,
-  "avg_age_days": 63.5
+  "avg_age_days": 64.5
  },
  {
   "role_family": "controlling",
   "skill": "cost_accounting",
   "skill_category": "finance_practice",
   "n_postings": 9,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
   "pct_role_postings": 5.5,
-  "avg_age_days": 74.1
+  "avg_age_days": 75.1
  },
  {
   "role_family": "controlling",
   "skill": "month_end",
   "skill_category": "finance_practice",
   "n_postings": 9,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
   "pct_role_postings": 5.5,
-  "avg_age_days": 26.4
+  "avg_age_days": 27.4
  },
  {
   "role_family": "controlling",
   "skill": "s4hana",
   "skill_category": "finance_system",
   "n_postings": 8,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
   "pct_role_postings": 4.9,
-  "avg_age_days": 73.5
+  "avg_age_days": 74.5
  },
  {
   "role_family": "controlling",
   "skill": "lucanet",
   "skill_category": "finance_system",
   "n_postings": 6,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
   "pct_role_postings": 3.7,
-  "avg_age_days": 28.5
+  "avg_age_days": 29.5
  },
  {
   "role_family": "controlling",
   "skill": "r_lang",
   "skill_category": "language",
   "n_postings": 6,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
   "pct_role_postings": 3.7,
-  "avg_age_days": 36.7
+  "avg_age_days": 37.7
  },
  {
   "role_family": "controlling",
   "skill": "sql",
   "skill_category": "language",
   "n_postings": 6,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
   "pct_role_postings": 3.7,
-  "avg_age_days": 87.7
+  "avg_age_days": 88.7
  },
  {
   "role_family": "controlling",
   "skill": "d365",
   "skill_category": "finance_system",
   "n_postings": 4,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 2.4,
-  "avg_age_days": 15.8
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 2.5,
+  "avg_age_days": 16.8
  },
  {
   "role_family": "controlling",
   "skill": "epm_tools",
   "skill_category": "finance_system",
   "n_postings": 4,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 2.4,
-  "avg_age_days": 29.2
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 2.5,
+  "avg_age_days": 30.2
  },
  {
   "role_family": "controlling",
   "skill": "sapfico",
   "skill_category": "finance_system",
   "n_postings": 4,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 2.4,
-  "avg_age_days": 110.2
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 2.5,
+  "avg_age_days": 111.2
  },
  {
   "role_family": "controlling",
   "skill": "supply_chain",
   "skill_category": "finance_practice",
   "n_postings": 4,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 2.4,
-  "avg_age_days": 11.5
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 2.5,
+  "avg_age_days": 12.5
  },
  {
   "role_family": "controlling",
   "skill": "vba",
   "skill_category": "language",
   "n_postings": 4,
-  "snapshot_date": "2026-12-24",
-  "role_postings": 164,
-  "pct_role_postings": 2.4,
-  "avg_age_days": 67
+  "snapshot_date": "2026-12-25",
+  "role_postings": 163,
+  "pct_role_postings": 2.5,
+  "avg_age_days": 68
  }
 ]

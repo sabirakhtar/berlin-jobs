@@ -1125,5 +1125,12 @@
   "role_family": "controlling",
   "seniority": "mid",
   "n": 3
+ },
+ {
+  "created_date": "2026-12-25",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 1
  }
 ]
