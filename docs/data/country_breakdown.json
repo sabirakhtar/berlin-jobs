@@ -1,28 +1,28 @@
 [
  {
   "country": "be",
-  "n_postings": 159,
-  "employers": 74,
+  "n_postings": 160,
+  "employers": 75,
   "avg_age_days": 40.0,
-  "median_age_days": 19,
-  "pct_over_30d": 34.6,
-  "pct_over_60d": 19.5,
-  "pct_over_90d": 10.1,
+  "median_age_days": 20,
+  "pct_over_30d": 34.4,
+  "pct_over_60d": 18.8,
+  "pct_over_90d": 10.0,
   "pct_english": 2.5,
-  "pct_with_salary": 32.1,
-  "pct_agency": 50.9
+  "pct_with_salary": 31.9,
+  "pct_agency": 50.6
  },
  {
   "country": "rm",
-  "n_postings": 41,
+  "n_postings": 40,
   "employers": 21,
-  "avg_age_days": 69.5,
-  "median_age_days": 21,
-  "pct_over_30d": 41.5,
-  "pct_over_60d": 26.8,
-  "pct_over_90d": 26.8,
+  "avg_age_days": 70.8,
+  "median_age_days": 22,
+  "pct_over_30d": 40.0,
+  "pct_over_60d": 27.5,
+  "pct_over_90d": 27.5,
   "pct_english": 0.0,
-  "pct_with_salary": 19.5,
-  "pct_agency": 56.1
+  "pct_with_salary": 20.0,
+  "pct_agency": 57.5
  }
 ]
