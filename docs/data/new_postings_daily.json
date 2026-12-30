@@ -1174,5 +1174,26 @@
   "role_family": "controlling",
   "seniority": "senior",
   "n": 2
+ },
+ {
+  "created_date": "2026-12-29",
+  "country": "rm",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 1
+ },
+ {
+  "created_date": "2026-12-30",
+  "country": "be",
+  "role_family": "controlling",
+  "seniority": "mid",
+  "n": 2
+ },
+ {
+  "created_date": "2026-12-30",
+  "country": "be",
+  "role_family": "strategy & analysis",
+  "seniority": "mid",
+  "n": 1
  }
 ]
