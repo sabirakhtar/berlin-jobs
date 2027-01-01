@@ -2,41 +2,41 @@
  {
   "company": "DIS AG",
   "is_agency": true,
-  "n_postings": 10,
-  "avg_age_days": 137.9,
-  "oldest_days": 244,
-  "pct_over_60d": 80.0
+  "n_postings": 8,
+  "avg_age_days": 151.6,
+  "oldest_days": 245,
+  "pct_over_60d": 75.0
  },
  {
   "company": "PricewaterhouseCoopers GmbH WPG",
   "is_agency": false,
   "n_postings": 12,
-  "avg_age_days": 34.3,
-  "oldest_days": 43,
+  "avg_age_days": 35.3,
+  "oldest_days": 44,
   "pct_over_60d": 0.0
  },
  {
   "company": "Hays AG",
   "is_agency": true,
   "n_postings": 7,
-  "avg_age_days": 27.6,
-  "oldest_days": 72,
+  "avg_age_days": 28.6,
+  "oldest_days": 73,
   "pct_over_60d": 14.3
  },
  {
   "company": "PerZukunft Arbeitsvermittlung GmbH & Co. KG",
   "is_agency": true,
-  "n_postings": 32,
-  "avg_age_days": 12.6,
-  "oldest_days": 27,
+  "n_postings": 29,
+  "avg_age_days": 12.9,
+  "oldest_days": 24,
   "pct_over_60d": 0.0
  },
  {
   "company": "DIS AG Germany",
   "is_agency": true,
-  "n_postings": 20,
-  "avg_age_days": 12.5,
-  "oldest_days": 16,
+  "n_postings": 16,
+  "avg_age_days": 12.6,
+  "oldest_days": 17,
   "pct_over_60d": 0.0
  }
 ]
